@@ -1,0 +1,6 @@
+SLQ_I: 6294 of 6294 comparable records match the rounded elapsed time
+  Released duration available without both readable clock times: 0
+  Released durations outside the half-hour grid: 0
+SLQ_J: 6078 of 6078 comparable records match the rounded elapsed time
+  Released duration available without both readable clock times: 35
+  Released durations outside the half-hour grid: 0

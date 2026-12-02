@@ -32,6 +32,8 @@ Rscript --vanilla simulation/masking/summarize.R > output/segment-swapping.txt
 
 These commands read the included numerical aggregates and require only base R. The main simulation contains 19,000 samples and 48,000 estimator rows, including shared releases and reference-calculation rows. Part II reports each simulation setting. Part III gives model-centred coverage of 0.9530 and 0.9487 at 60 blocks, with lower score limits of 0.9460 and 0.9413. The main simulation's variance ratios divide mean estimated variance by mean squared error about the specified centre. The segment-swapping ratios use empirical variance across the 400 independently generated populations. The swapping aggregate contains 3,200 rows, with paired results at four swap rates for each of two learners.
 
+`Rscript --vanilla simulation/model_diagnostics.R` computes the scenario B model centre and the two fold-dispersion coefficients directly from the generating law. The [saved output](results/model-diagnostics.txt) gives 0.01636 for split pairs and 0.00354 for whole pairs.
+
 ## Set up R for refitting
 
 The analysis used R 4.5.1 and `svytmle` 0.1.3.9000 from revision `859d5b2b2d48e64bffc6da3eafe39d5db3936458`. The installer pins `survey` 4.4-8, `SuperLearner` 2.0-29, `tmle` 2.1.1, `gam` 1.22-6, `glmnet` 4.1-10, `nnls` 1.6, and `ranger` 0.18.0. Install the usual platform build tools for R source packages if needed.
@@ -56,6 +58,8 @@ Rscript --vanilla audit/reproduce_primary_contract.R raw-nhanes rlib estimate
 ```
 
 The reports give the main result, all ten sensitivity analyses, the two availability diagnostics, the variation across fold draws, and the random-forest sensitivity. The base analysis uses 10,393 adults and 30 variance pairs. The prevalence differences in percentage points are +2.80 (SE 1.66, nominal 95% *t* interval −0.60 to +6.20) and +2.56 (SE 1.70, interval −0.91 to +6.02) with the forest. The saved fold file contains the assignments and analysed counts for the 60 released variance units. Obtain participant-level inputs directly from the CDC. The independent refit checks the predictions and the paired standard error. Weighted binomial learner fits can emit a non-integer-successes warning.
+
+`Rscript --vanilla application/check_sld012_derivation.R raw-nhanes` checks the released sleep duration against the rounded elapsed time where both clock times can be read. The [aggregate check](results/sleep-duration-check.txt) also counts released durations with one or both clock times unavailable. The analysis uses the released duration `SLD012`.
 
 ## Run the simulations from their generators
 
