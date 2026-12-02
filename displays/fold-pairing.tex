@@ -1,0 +1,25 @@
+\documentclass[11pt,tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+unit/.style={draw=black!65,rounded corners=1.5pt,minimum width=1.48cm,minimum height=.60cm},
+changed/.style={unit,fill=black!10}]
+\foreach \x/\label in {1.2/Fold 1,2.93/Fold 2,7.25/Fold 1,8.98/Fold 2} {
+  \node at (\x,.65) {\label};
+}
+\node[font=\bfseries\small] at (2.06,1.25) {Intact PSUs};
+\node[font=\bfseries\small] at (8.12,1.25) {After one segment exchange};
+\node[anchor=east] at (.32,0) {Pair 1};
+\node[anchor=east] at (.32,-.85) {Pair 2};
+\node[unit] at (1.2,0) {$A_1,A_2$};
+\node[unit] at (2.93,0) {$B_1,B_2$};
+\node[unit] at (1.2,-.85) {$C_1,C_2$};
+\node[unit] at (2.93,-.85) {$D_1,D_2$};
+\draw[->,thick] (3.9,-.42) -- (5.8,-.42) node[midway,above,font=\footnotesize] {$B_2\leftrightarrow C_2$};
+\node[unit] at (7.25,0) {$A_1,A_2$};
+\node[changed] at (8.98,0) {$B_1,\mathbf{C_2}$};
+\node[changed] at (7.25,-.85) {$C_1,\mathbf{B_2}$};
+\node[unit] at (8.98,-.85) {$D_1,D_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs}
+\newcommand{\tablerows}[1]{\csname @@input\endcsname #1.tex }
+\begin{document}
+\begin{table}[h!]
+\centering
+\caption{Coverage of nominal 95\% intervals for the weighted TMLE. The Monte Carlo standard error (MCSE) applies to the model-centred $t$ coverage. The oracle column uses the true regressions and the same $t$ rule.}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & & \multicolumn{4}{c}{Model centre} & Design centre\\
+\cmidrule(lr){4-7}
+Scenario & Blocks & Samples & Oracle $t$ & TMLE $z$ & TMLE $t$ & MCSE & TMLE $t$\\
+\midrule
+\tablerows{baseline-rows}
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\begin{table}[h!]
+\centering\small
+\caption{Weighted split-pair TMLE in every simulated setting. Bias is on the prevalence scale, variance ratio is mean estimated variance divided by mean squared error about the model centre, and coverage uses $t_{H/2}$ critical values. MCSE is for model-centred coverage. An asterisk marks an inconclusive comparison with the 0.93 floor. All unmarked comparisons met the floor. Bias contributes to the denominator of the variance ratio. The Samples column counts shared draws under each release (B and E, and E4 and E4w).}
+\begin{tabular}{lrrrrrrr}\toprule
+ & & & & Variance & \multicolumn{2}{c}{Model centre} & Design centre\\
+\cmidrule(lr){6-7}
+Setting & Blocks & Samples & Bias & ratio & Coverage & MCSE & Coverage\\
+\midrule
+\tablerows{simulation-rows}
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+
+\begin{table}[h!]
+\centering\small
+\caption{Standardized obesity prevalence difference for short versus longer weekday sleep periods. Estimates, standard errors (SE) and nominal 95\% $t$ intervals are in percentage points. The single-cycle estimates are descriptive and use their own 15-pair designs. The four-year analyses use 30 pairs.}
+\begin{tabular}{lrrrrr}\toprule
+Analysis & Persons & TMLE & SE & 95\% interval & AIPW\\\midrule
+\tablerows{application-rows}
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+
+\begin{table}[h!]
+\centering\small
+\caption{Performance under segment swapping, with 400 independent populations per row. Bias is in percentage points of prevalence difference. The variance ratio is mean estimated variance divided by the empirical variance across populations. Coverage of the model centre and its Wilson interval are in percent. Parentheses give Monte Carlo standard errors.}
+\begin{tabular}{llrrrr}\toprule
+Method & Swapped & Bias & Variance ratio & Coverage & 95\% Wilson interval\\\midrule
+\tablerows{masking-performance}
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+
+\begin{table}[h!]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Paired changes from the intact release on the same sample. Mean and root mean squared (RMS) changes in the point estimate are in percentage points. Regrouping and refitting are additive changes in estimated variance, each expressed as a percentage of the mean intact variance. Coverage changes are in percentage points. Parentheses give paired Monte Carlo standard errors.}
+\begin{tabular}{llrrrrr}\toprule
+ & & \multicolumn{2}{c}{Estimate change} & \multicolumn{2}{c}{Variance change} & Coverage\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Method & Swapped & Mean & RMS & Regrouping & Refitting & change\\\midrule
+\tablerows{masking-changes}
+\bottomrule\end{tabular}
+\end{table}
+\clearpage
+\end{document}
