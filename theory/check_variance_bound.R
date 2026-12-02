@@ -58,7 +58,7 @@ for (H in c(60L, 400L, 4000L)) {
            seq_pairs(1:H), R)
 
   rs <- 0.25 / (H - 2); rho <- c(0.5, 0.25, rep(rs, H - 2))
-  simulate("E Example 3: ratio limit 1 + Z^2/16, cover .975", rho, half, half,
+  simulate("E Unbalanced shares within a pair: ratio limit 1 + Z^2/16, cover .975", rho, half, half,
            c(0, 0, rep(1, H - 2)), c(0, 0, rep(-1, H - 2)), seq_pairs(1:H), R)
 
   rho <- c(H^-0.5, rep((1 - H^-0.5) / (H - 1), H - 1))

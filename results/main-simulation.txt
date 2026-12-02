@@ -1,5 +1,7 @@
 Main simulation
 floor 0.93 for a nominal 0.95; limits: Wilson's with z = 2 on the effective number of replicates; standard errors from population means
+task manifest: 302 tasks, 4,750 population instances, 4 draws each: 19,000 underlying draws; some releases reuse the same draws
+aggregate: 48,000 saved estimator rows, 47,000 with a separate package fit and 1,000 reconstructed without one
 
 ==================== PART I: implementation checks ====================
 tolerances: AIPW estimate and variance, S_a(0), J_a 1e-12; TMLE estimate and standard error 1e-8; fluctuation 1e-6; folds exact

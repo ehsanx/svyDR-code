@@ -67,6 +67,12 @@ CELLS <- CELLS[order(CELLS$component, match(CELLS$scenario, c("A", "B", "C", "E"
 
 cat("Main simulation\n")
 cat(sprintf("floor %.2f for a nominal 0.95; limits: Wilson's with z = %d on the effective number of replicates; standard errors from population means\n", C0, Z_LIM))
+TASKS <- utils::read.delim(file.path("simulation", "arc", "tasks.tsv"))
+n_pop <- sum(TASKS$k_to - TASKS$k_from + 1L); n_sam <- length(unique(R$sam))
+cat(sprintf("task manifest: %d tasks, %s population instances, %d draws each: %s underlying draws; some releases reuse the same draws\n",
+            nrow(TASKS), format(n_pop, big.mark = ","), n_sam, format(n_pop * n_sam, big.mark = ",")))
+cat(sprintf("aggregate: %s saved estimator rows, %s with a separate package fit and %s reconstructed without one\n",
+            format(nrow(R), big.mark = ","), format(sum(!R$shortcut), big.mark = ","), format(sum(R$shortcut), big.mark = ",")))
 
 cat("\n==================== PART I: implementation checks ====================\n")
 cat("tolerances: AIPW estimate and variance, S_a(0), J_a 1e-12; TMLE estimate and standard error 1e-8; fluctuation 1e-6; folds exact\n")

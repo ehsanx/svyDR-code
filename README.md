@@ -2,6 +2,18 @@
 
 Reproduction materials for *Cross-fitted treatment contrasts when one primary sampling unit is drawn per stratum*. The study uses simulated data and the 2015–2018 National Health and Nutrition Examination Survey (NHANES). The NHANES result is a covariate-standardized prevalence difference. The `svytmle` R package is maintained separately.
 
+## Find the code and results
+
+| Paper item | Code used | Saved results |
+| --- | --- | --- |
+| Figure 1, fold pairing and segment exchange | [TikZ diagram](displays/fold-pairing.tex) | |
+| Table 1 and Table S1, simulation coverage and estimates | [Simulation driver](simulation/arc/main_run.R), [summary](simulation/main_run_summary.R) | [Simulation report](results/main-simulation.txt) |
+| Table S2 and application results in the appendix text | [NHANES analysis](application/analysis_2015_2018.R), [random-forest sensitivity](application/interaction_sensitivity.R) | [NHANES report](results/nhanes.txt), [random-forest report](results/nhanes-random-forest.txt) |
+| Tables S3 and S4, segment-swapping performance and paired changes | [Segment-swapping driver](simulation/masking/run.R), [summary](simulation/masking/summarize.R) | [Segment-swapping report](results/segment-swapping.txt) |
+| Worked examples in the technical appendix | [Four coverage examples](theory/appendix_examples.R), [six-value targeting example](theory/check_tmle_step.R) (Part B) | [Coverage values](results/appendix-examples.txt), [targeting-step output](results/tmle-step-check.txt) |
+
+Optionally, `sha256sum -c results/SHA256SUMS.txt` (Linux or Git Bash) or `shasum -a 256 -c results/SHA256SUMS.txt` (macOS), run from the repository root, checks that the files in `results/` are exactly as shipped; it does not rerun any calculation.
+
 ## Regenerate the displays from saved results
 
 From the repository root, use Python 3 and pdfLaTeX with Latin Modern, TikZ, `standalone`, `amsmath`, `geometry`, and `booktabs`.
@@ -11,14 +23,6 @@ python displays/build_displays.py
 ```
 
 The script writes five TeX row files, a PDF with one table per page, and the fold-pairing diagram PDF to `output/displays/`. For only the row files, add `--rows-only`. The saved results route uses no R packages or NHANES downloads.
-
-| Display | Input |
-| --- | --- |
-| Figure 1, fold pairing and segment exchange | [`displays/fold-pairing.tex`](displays/fold-pairing.tex) |
-| Table 1, baseline coverage | [`results/main-simulation.txt`](results/main-simulation.txt) |
-| Table S1, full simulation results | [`results/main-simulation.txt`](results/main-simulation.txt) |
-| Table S2, NHANES estimates and sensitivities | [`results/nhanes.txt`](results/nhanes.txt) and [`results/nhanes-random-forest.txt`](results/nhanes-random-forest.txt) |
-| Tables S3 and S4, segment-swapping performance and paired changes | [`results/segment-swapping.txt`](results/segment-swapping.txt) |
 
 Use `--simulation-report`, `--application-report`, `--forest-report`, and `--masking-report` to build the displays from regenerated reports. By default these arguments point to the saved reports above.
 
@@ -30,7 +34,9 @@ Rscript --vanilla simulation/main_run_summary.R results/main_run_results.rds > o
 Rscript --vanilla simulation/masking/summarize.R > output/segment-swapping.txt
 ```
 
-These commands read the included numerical aggregates and require only base R. The main simulation contains 19,000 samples and 48,000 estimator rows, including shared releases and reference-calculation rows. Part II reports each simulation setting. Part III gives model-centred coverage of 0.9530 and 0.9487 at 60 blocks, with lower score limits of 0.9460 and 0.9413. The main simulation's variance ratios divide mean estimated variance by mean squared error about the specified centre. The segment-swapping ratios use empirical variance across the 400 independently generated populations. The swapping aggregate contains 3,200 rows, with paired results at four swap rates for each of two learners.
+These commands read the included numerical aggregates and require only base R. The [main simulation task list](simulation/arc/tasks.tsv) schedules 4,750 population instances with four draws each, for 19,000 samples. Some releases reuse the same draws. Of the 48,000 estimator rows, 1,000 were reconstructed without a separate package fit. The report prints both counts in its opening lines. Part II reports each simulation setting. Part III gives model-centred coverage of 0.9530 and 0.9487 at 60 blocks, with lower score limits of 0.9460 and 0.9413. The main simulation's variance ratios divide mean estimated variance by mean squared error about the specified centre. The segment-swapping ratios use empirical variance across the 400 independently generated populations. The swapping aggregate contains 3,200 rows, with paired results at four swap rates for each of two learners.
+
+Two reported quantities take one more step of arithmetic. A stress-setting bias in Monte Carlo standard deviations divides the model-centre bias by the standard deviation printed beside it in Part II; for stress-A at 60 blocks, 0.00782 / 0.01867 = 0.42. A reduction in mean estimated variance under segment swapping adds the regrouping and refitting columns of the paired changes, which the report prints as negative percentages of the mean intact variance; for the ensemble at 5%, 10% and 20% swapping, 3.595 + 0.207 = 3.8%, 6.058 + 0.548 = 6.6% and 9.803 + 0.592 = 10.4%. These reductions do not come from the variance-ratio column, whose denominator is each release's own empirical variance.
 
 `Rscript --vanilla simulation/model_diagnostics.R` computes the scenario B model centre and the two fold-dispersion coefficients directly from the generating law. The [saved output](results/model-diagnostics.txt) gives 0.01636 for split pairs and 0.00354 for whole pairs.
 
@@ -40,10 +46,9 @@ The analysis used R 4.5.1 and `svytmle` 0.1.3.9000 from revision `859d5b2b2d48e6
 
 ```sh
 Rscript --vanilla install.R
-Rscript --vanilla install.R --verify
 ```
 
-The installer uses CRAN and the exact revision in [`ehsanx/svytmle`](https://github.com/ehsanx/svytmle). If you have the original source archive, pass its path to `install.R`. The installer verifies its SHA-256 before using it. Set `SVY_LIB` to choose a library other than `rlib/`. Use the analysis revision when verifying the reported values.
+The installer uses CRAN and the analysis revision in [`ehsanx/svytmle`](https://github.com/ehsanx/svytmle). Set `SVY_LIB` to choose a library other than `rlib/`.
 
 ## Refit the NHANES analyses
 
@@ -77,9 +82,12 @@ To generate the full main simulation, run `Rscript --vanilla simulation/arc/main
 
 For segment swapping, run `Rscript --vanilla simulation/masking/run.R 1 400 output/masking` or split the range into disjoint jobs in that directory. `Rscript --vanilla simulation/masking/summarize.R output/masking` checks completeness, writes the regenerated aggregate there, and prints the numerical report.
 
-## Numerical and software checks
+## Independent calculation and numerical examples
 
 - [`audit/reproduce_primary_contract.R`](audit/reproduce_primary_contract.R) fits the primary NHANES estimator and checks it against an independent calculation and the archived variance-unit assignments.
-- [`audit/validate_contract_alignment.R`](audit/validate_contract_alignment.R) installs a named revision from a local `svytmle` Git clone and checks its numerical and design contract. Run it as `Rscript --vanilla audit/validate_contract_alignment.R /path/to/svytmle 859d5b2 output/package-audit`. The [saved report](results/package-checks.txt) covers 262 checks of the analysis revision.
-- The four scripts in [`theory/`](theory/) check the finite calculations used as examples or illustrations. `Rscript --vanilla theory/check_tmle_step.R` includes the six-value numerical example in Part B.
-- [`results/SHA256SUMS.txt`](results/SHA256SUMS.txt) records the checksums of the included numerical files. Run `sha256sum -c results/SHA256SUMS.txt` from the repository root where `sha256sum` is available.
+- The five base-R scripts in [`theory/`](theory/) check the finite calculations used as examples or illustrations in the technical appendix. `Rscript --vanilla theory/appendix_examples.R` computes the limiting coverage in the four worked examples and compares it with the printed values ([saved output](results/appendix-examples.txt)). `Rscript --vanilla theory/check_tmle_step.R` includes the six-value numerical example in Part B, for shifts from t = 0.8 down to t = 0.001, with the pooled step's bias divided by t² and by the product of the two error norms ([saved output](results/tmle-step-check.txt)). The bias divided by t² is −0.00853 at t = 0.05 and −0.00862 at t = 0.001.
+- Optional background: [`results/package-checks.txt`](results/package-checks.txt) records 262 checks of `svytmle` at the analysis revision against the independent reference calculation in [`audit/reference_estimators.R`](audit/reference_estimators.R), on generated survey data. [`audit/validate_contract_alignment.R`](audit/validate_contract_alignment.R) produced it from a local `svytmle` Git clone.
+
+## License
+
+The reproduction code in this repository is available under the [MIT License](LICENSE). The separately distributed `svytmle` package and other dependencies carry their own licenses.

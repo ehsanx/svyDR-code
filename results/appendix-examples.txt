@@ -1,0 +1,16 @@
+Limiting coverage of the interval estimate +/- z (variance estimate)^(1/2)
+
+Example "A dominant block": limit (e + Z) / 2^(1/2), coverage Phi(2^(1/2) z - 1) + Phi(2^(1/2) z + 1) - 1
+  z = 1.960 (95% level)          0.9617   appendix 0.962   agrees
+  z = 0.674 (50% level)          0.4559   appendix 0.456   agrees
+
+Example "Rare heavy PSUs": limit Z - kappa with kappa = 1, coverage Phi(z - kappa) - Phi(-z - kappa)
+  z = 1.960                      0.8299   appendix 0.830   agrees
+
+Example "Equal weight totals in every sample": R Poisson with mean lambda = 5, covered when |R - lambda| <= z R^(1/2)
+  z = 1.960, R from 3 to 11      0.8699   appendix 0.870   agrees
+
+Example "Unbalanced shares within a pair": variance ratio 1 + Z^2/16, covered when |Z| <= z (1 - z^2/16)^(-1/2)
+  z = 1.960, |Z| <= 2.2484       0.9755   appendix 0.975   agrees
+
+All values agree with the appendix at its printed precision: TRUE

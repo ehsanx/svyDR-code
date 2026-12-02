@@ -1,0 +1,28 @@
+==================== A. A simulated sample ====================
+A1  eps from the two separate equations: (-0.00261531, -0.00121903); from the joint weighted logistic fit: (-0.00261531, -0.00121903); max difference 1.4e-09
+A2  targeted estimate, plug-in 0.1428298548; as the weighted mean of the score at the fluctuated fit 0.1428298548; difference 1.1e-15
+A3  arm 0: S_a(0) = -0.000905, J_a = 0.34597, |eps_a| = 0.002615, bound e|S_a(0)|/J_a = 0.007109 (applies when at most delta = 0.05: TRUE; holds: TRUE)
+A3  arm 1: S_a(0) = -0.001063, J_a = 0.87255, |eps_a| = 0.001219, bound e|S_a(0)|/J_a = 0.003312 (applies when at most delta = 0.05: TRUE; holds: TRUE)
+A4  AIPW 0.142833, targeted 0.142830, difference -0.000003; root of the paired variance estimate: AIPW scores 0.012800, targeted scores 0.012815
+    largest pointwise change of the score 0.065248; the bound (|eps_0| + |eps_1|) / (4 delta^2) = 0.3834
+
+==================== B. Two folds whose errors sit in different folds (limit calculation) ====================
+truth 0.133333
+      t   e_g(fold 1)  e_Q(fold 2)   AIPW bias   fold-specific TMLE bias   pooled TMLE bias   pooled bias / t^2   pooled bias / (e_Q e_g)     eps_0       eps_1
+  0.800   1.468e-01    1.999e-01   +0.00e+00      +0.00e+00           -5.052e-03         -0.00789           -0.1722              -2.283e-02  -4.953e-02
+  0.400   7.174e-02    1.002e-01   +0.00e+00      +0.00e+00           -1.290e-03         -0.00806           -0.1795              -1.134e-02  -2.193e-02
+  0.200   3.522e-02    4.985e-02   +0.00e+00      +0.00e+00           -3.318e-04         -0.00829           -0.1890              -5.371e-03  -1.014e-02
+  0.100   1.742e-02    2.483e-02   +0.00e+00      +1.67e-16           -8.446e-05         -0.00845           -0.1952              -2.576e-03  -4.847e-03
+  0.050   8.661e-03    1.239e-02   +0.00e+00      +9.44e-16           -2.132e-05         -0.00853           -0.1987              -1.256e-03  -2.365e-03
+  0.020   3.452e-03    4.948e-03   +0.00e+00      -1.67e-16           -3.433e-06         -0.00858           -0.2010              -4.942e-04  -9.316e-04
+  0.010   1.724e-03    2.473e-03   +0.00e+00      +0.00e+00           -8.600e-07         -0.00860           -0.2017              -2.457e-04  -4.634e-04
+  0.005   8.615e-04    1.236e-03   +0.00e+00      +0.00e+00           -2.152e-07         -0.00861           -0.2021              -1.225e-04  -2.311e-04
+  0.002   3.445e-04    4.944e-04   +0.00e+00      -2.78e-17           -3.446e-08         -0.00861           -0.2023              -4.891e-05  -9.228e-05
+  0.001   1.722e-04    2.472e-04   +0.00e+00      -2.78e-17           -8.616e-09         -0.00862           -0.2024              -2.444e-05  -4.612e-05
+In every row the fold-wise products e_Q,v e_g,v are zero, so condition (N3) holds trivially.
+
+==================== C. The model step for the targeting functions (the lemma of that title in the technical appendix) ====================
+400 random configurations with two or three folds; largest sum over folds of |A_v|: 0.42
+largest entry of sum_b rho_b alpha_b: 3.7e-16; largest difference between the two sides of the four identities: 1.4e-17
+largest ratio of left side to bound: (a) 0.008, (b) 0.001 (both must be at most 1)
+same fit in every fold (100 configurations): largest difference from the pooled-law integral 1.1e-16

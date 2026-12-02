@@ -58,8 +58,8 @@ dg <- c(1, 1, 1, 0.5, 0.5, 0.5); dq1 <- c(1, 0.5, -0.5, 1, -1, 0.5); dq0 <- c(-1
 truth <- sum(p * (Q01 - Q00))
 Pphi <- function(q1, q0, gg) sum(p * (q1 + g0 / gg * (Q01 - q1) - q0 - (1 - g0) / (1 - gg) * (Q00 - q0)))
 cat(sprintf("truth %.6f\n", truth))
-cat("     t   e_g(fold 1)  e_Q(fold 2)   AIPW bias   fold-specific TMLE bias   pooled TMLE bias   pooled bias / (e_Q e_g)   eps_0     eps_1\n")
-for (t in c(0.8, 0.4, 0.2, 0.1, 0.05)) {
+cat("      t   e_g(fold 1)  e_Q(fold 2)   AIPW bias   fold-specific TMLE bias   pooled TMLE bias   pooled bias / t^2   pooled bias / (e_Q e_g)     eps_0       eps_1\n")
+for (t in c(0.8, 0.4, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001)) {
   g1 <- expit(logit(g0) + t * dg)
   q21 <- expit(logit(Q01) + t * dq1); q20 <- expit(logit(Q00) + t * dq0)
   eg <- sqrt(sum(p * (g1 - g0)^2)); eq <- sqrt(sum(p * ((q21 - Q01)^2 + (q20 - Q00)^2)))
@@ -75,12 +75,12 @@ for (t in c(0.8, 0.4, 0.2, 0.1, 0.05)) {
   f1 <- c(rt(function(e) s1(e, Q01, g1)), rt(function(e) s0(e, Q00, g1)))
   f2 <- c(rt(function(e) s1(e, q21, g0)), rt(function(e) s0(e, q20, g0)))
   foldsp <- 0.5 * plug(f1[1], f1[2], Q01, Q00, g1) + 0.5 * plug(f2[1], f2[2], q21, q20, g0)
-  cat(sprintf("%6.2f   %9.5f   %9.5f   %+.2e      %+.2e           %+.3e         %8.4f          %+.5f  %+.5f\n",
-              t, eg, eq, aipw - truth, foldsp - truth, pooled - truth, (pooled - truth) / (eq * eg), e0, e1))
+  cat(sprintf("%7.3f   %9.3e    %9.3e   %+.2e      %+.2e           %+.3e         %+.5f           %+.4f              %+.3e  %+.3e\n",
+              t, eg, eq, aipw - truth, foldsp - truth, pooled - truth, (pooled - truth) / t^2, (pooled - truth) / (eq * eg), e0, e1))
 }
 cat("In every row the fold-wise products e_Q,v e_g,v are zero, so condition (N3) holds trivially.\n")
 
-cat("\n==================== C. The model step for the targeting functions (Lemma H of the proofs) ====================\n")
+cat("\n==================== C. The model step for the targeting functions (the lemma of that title in the technical appendix) ====================\n")
 
 set.seed(20261123)
 K <- 7; Hb <- 12; dl <- 0.05; nconf <- 400
