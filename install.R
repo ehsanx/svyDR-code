@@ -38,7 +38,8 @@ if (!identical(args, "--verify")) {
   if (length(args)) {
     install.packages(archive, lib = library_dir, repos = NULL, type = "source", INSTALL_opts = "--no-docs")
   } else {
-    remotes::install_github("ehsanx/svytmle", ref = revision, lib = library_dir, upgrade = "never")
+    remotes::install_github("ehsanx/svytmle", ref = revision, auth_token = NULL,
+                            lib = library_dir, upgrade = "never")
   }
 }
 
@@ -46,7 +47,7 @@ versions <- c(versions, svytmle = "0.1.3.9000")
 wrong <- names(versions)[!mapply(matches_version, names(versions), versions)]
 if (length(wrong)) stop("Missing or differing package versions: ", paste(wrong, collapse = ", "))
 if (!identical(args, "--verify") && !length(args)) {
-  installed_sha <- read.dcf(file.path(library_dir, "svytmle", "DESCRIPTION"), fields = "RemoteSha")[1L, 1L]
+  installed_sha <- unname(read.dcf(file.path(library_dir, "svytmle", "DESCRIPTION"), fields = "RemoteSha")[1L, 1L])
   if (!identical(installed_sha, revision)) stop("The installed svytmle revision differs from the analysis revision.")
 }
 for (package in names(versions)) cat(package, installed_version(package), "\n")
