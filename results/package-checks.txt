@@ -1,0 +1,333 @@
+== Validation of svytmle against the reference calculation ==
+Package revision 859d5b2b2d48e64bffc6da3eafe39d5db3936458
+R 4.5.1 | svytmle 0.1.3.9000 | tmle 2.1.1 | SuperLearner 2.0.29 | survey 4.4.8 | gam 1.22.6 | glmnet 4.1.10
+tolerances: fitted values 1e-10 | AIPW, S_a(0), J_a 1e-12 | TMLE estimate, standard error, targeted fit 1e-8 | fluctuation 1e-6 | folds exact
+
+data set 1: 3577 persons, 30 strata, 60 PSUs | exposed 0.357 | outcome 0.385 | weight CV 0.71 | in `dom` 0.875
+
+-- 1. rule (S), weighted fits, whole sample; pinned library --
+  rows analysed 3577 of 3577 | PSUs with analysed rows 60 | folds used 2 | scope: rule S, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (S): one PSU of every stratum with two analysed PSUs in each of two folds
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  [PASS] training weights, two PSUs per stratum: the weights over their mean (the factor is the constant 2)
+  package:   TMLE 0.1209169921 (se 0.0240017261) | AIPW 0.1212059485 (se 0.0240354416) | fluctuation -0.017086, 0.006016
+  reference: TMLE 0.1209169921 (se 0.0240017261) | AIPW 0.1212059485 (se 0.0240354416) | fluctuation -0.017086, 0.006016
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 1.1e-19)
+  [PASS] TMLE estimate  (difference -5.5e-15)
+  [PASS] TMLE standard error, on the full design  (difference -2.4e-17)
+  [PASS] fluctuation  (largest difference 1.6e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 2.6e-18)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 1.2e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -5.5e-15, -1.5e-17)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01022 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 2. rule (S), weighted fits, subpopulation; pinned library --
+  rows analysed 3131 of 3577 | PSUs with analysed rows 60 | folds used 2 | scope: rule S, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (S): one PSU of every stratum with two analysed PSUs in each of two folds
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  [PASS] training weights, two PSUs per stratum: the weights over their mean (the factor is the constant 2)
+  package:   TMLE 0.1297973522 (se 0.0253396000) | AIPW 0.1298211258 (se 0.0253555538) | fluctuation 0.001661, 0.001555
+  reference: TMLE 0.1297973522 (se 0.0253396000) | AIPW 0.1298211258 (se 0.0253555538) | fluctuation 0.001661, 0.001555
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 0.0e+00)
+  [PASS] TMLE estimate  (difference -1.9e-14)
+  [PASS] TMLE standard error, on the full design  (difference -1.1e-16)
+  [PASS] fluctuation  (largest difference 5.1e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 2.8e-18)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 4.0e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -1.9e-14, 3.6e-18)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01110 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 3. rule (S), unweighted fits, whole sample; pinned library --
+  rows analysed 3577 of 3577 | PSUs with analysed rows 60 | folds used 2 | scope: rule S, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (S): one PSU of every stratum with two analysed PSUs in each of two folds
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  package:   TMLE 0.1209652514 (se 0.0238602109) | AIPW 0.1209043124 (se 0.0238128145) | fluctuation -0.003464, -0.004649
+  reference: TMLE 0.1209652514 (se 0.0238602109) | AIPW 0.1209043124 (se 0.0238128145) | fluctuation -0.003464, -0.004649
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 0.0e+00)
+  [PASS] TMLE estimate  (difference -1.0e-14)
+  [PASS] TMLE standard error, on the full design  (difference -8.0e-17)
+  [PASS] fluctuation  (largest difference 2.9e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 8.7e-19)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 2.3e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -1.0e-14, 1.6e-17)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01022 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 4. rule (S), unweighted fits, subpopulation; pinned library --
+  rows analysed 3131 of 3577 | PSUs with analysed rows 60 | folds used 2 | scope: rule S, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (S): one PSU of every stratum with two analysed PSUs in each of two folds
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  package:   TMLE 0.1312157225 (se 0.0251767773) | AIPW 0.1311848113 (se 0.0251527280) | fluctuation -0.008570, -0.000858
+  reference: TMLE 0.1312157225 (se 0.0251767773) | AIPW 0.1311848113 (se 0.0251527280) | fluctuation -0.008570, -0.000858
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 0.0e+00)
+  [PASS] TMLE estimate  (difference -2.3e-14)
+  [PASS] TMLE standard error, on the full design  (difference -1.4e-16)
+  [PASS] fluctuation  (largest difference 6.3e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 1.6e-18)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 4.6e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -2.3e-14, -6.9e-18)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01110 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 5. rule (W), weighted fits, whole sample; pinned library --
+  rows analysed 3577 of 3577 | PSUs with analysed rows 60 | folds used 5 | scope: rule W, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (W): both PSUs of a stratum in one fold, six strata per fold
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  [PASS] training weights, whole strata held out: the weights over their mean (factor 1)
+  package:   TMLE 0.1192834573 (se 0.0233636954) | AIPW 0.1193077476 (se 0.0233865187) | fluctuation -0.004449, 0.004172
+  reference: TMLE 0.1192834573 (se 0.0233636954) | AIPW 0.1193077476 (se 0.0233865187) | fluctuation -0.004449, 0.004172
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 0.0e+00)
+  [PASS] TMLE estimate  (difference -1.8e-14)
+  [PASS] TMLE standard error, on the full design  (difference -1.2e-16)
+  [PASS] fluctuation  (largest difference 5.1e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 1.1e-18)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 3.8e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -1.8e-14, 1.8e-17)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01022 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 6. rule (W), weighted fits, subpopulation; pinned library --
+  rows analysed 3131 of 3577 | PSUs with analysed rows 60 | folds used 5 | scope: rule W, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (W): both PSUs of a stratum in one fold, six strata per fold
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  [PASS] training weights, whole strata held out: the weights over their mean (factor 1)
+  package:   TMLE 0.1288058653 (se 0.0250894778) | AIPW 0.1288197098 (se 0.0251312603) | fluctuation 0.002533, 0.005385
+  reference: TMLE 0.1288058653 (se 0.0250894778) | AIPW 0.1288197098 (se 0.0251312603) | fluctuation 0.002533, 0.005385
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 0.0e+00)
+  [PASS] TMLE estimate  (difference -2.0e-14)
+  [PASS] TMLE standard error, on the full design  (difference -1.2e-16)
+  [PASS] fluctuation  (largest difference 5.2e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 8.7e-19)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 4.1e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -2.0e-14, -1.8e-17)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01110 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 7. rule (W), unweighted fits, whole sample; pinned library --
+  rows analysed 3577 of 3577 | PSUs with analysed rows 60 | folds used 5 | scope: rule W, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (W): both PSUs of a stratum in one fold, six strata per fold
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  package:   TMLE 0.1186774502 (se 0.0233422329) | AIPW 0.1185252674 (se 0.0232783683) | fluctuation 0.003695, -0.008758
+  reference: TMLE 0.1186774502 (se 0.0233422329) | AIPW 0.1185252674 (se 0.0232783683) | fluctuation 0.003695, -0.008758
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 1.1e-19)
+  [PASS] TMLE estimate  (difference -1.8e-14)
+  [PASS] TMLE standard error, on the full design  (difference -1.2e-16)
+  [PASS] fluctuation  (largest difference 5.2e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 2.6e-18)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 4.1e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -1.8e-14, 1.6e-17)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01022 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 8. rule (W), unweighted fits, subpopulation; pinned library --
+  rows analysed 3131 of 3577 | PSUs with analysed rows 60 | folds used 5 | scope: rule W, covered TRUE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (W): both PSUs of a stratum in one fold, six strata per fold
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  package:   TMLE 0.1300658159 (se 0.0255410912) | AIPW 0.1300363459 (se 0.0255177002) | fluctuation 0.005912, -0.005321
+  reference: TMLE 0.1300658159 (se 0.0255410912) | AIPW 0.1300363459 (se 0.0255177002) | fluctuation 0.005912, -0.005321
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 1.1e-19)
+  [PASS] TMLE estimate  (difference -2.1e-14)
+  [PASS] TMLE standard error, on the full design  (difference -1.3e-16)
+  [PASS] fluctuation  (largest difference 5.7e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 8.7e-19)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 4.0e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -2.1e-14, -4.3e-18)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01110 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+-- 9. subpopulation with a PSU that holds none of its members: rule (S), weighted fits --
+
+-- 9. (details) --
+  rows analysed 3084 of 3577 | PSUs with analysed rows 59 | folds used 2 | scope: rule NA, covered FALSE
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (S): one PSU of every stratum with two analysed PSUs in each of two folds
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  [PASS] training weights, two PSUs per stratum: the weights over their mean (the factor is the constant 2)
+  package:   TMLE 0.1287161761 (se 0.0266464710) | AIPW 0.1287743985 (se 0.0266718089) | fluctuation 0.003123, 0.003032
+  reference: TMLE 0.1287161761 (se 0.0266464710) | AIPW 0.1287743985 (se 0.0266718089) | fluctuation 0.003123, 0.003032
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 1.1e-19)
+  [PASS] TMLE estimate  (difference -2.3e-14)
+  [PASS] TMLE standard error, on the full design  (difference -9.7e-17)
+  [PASS] fluctuation  (largest difference 6.0e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 2.2e-18)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 4.7e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -2.3e-14, 1.7e-17)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.01121 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (29)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+  [PASS] a PSU without members: 59 PSUs have folds, and the variance is still on 30 pairs
+
+-- 10. a library of one learner against plain glm(), no SuperLearner --
+  [PASS] rule (S), weighted fits: fitted values equal glm() on the training folds  (largest difference 0.0e+00)
+  [PASS] rule (S), unweighted fits: fitted values equal glm() on the training folds  (largest difference 0.0e+00)
+  [PASS] rule (W), weighted fits: fitted values equal glm() on the training folds  (largest difference 0.0e+00)
+  [PASS] rule (W), unweighted fits: fitted values equal glm() on the training folds  (largest difference 0.0e+00)
+
+-- 11. a stratum with three PSUs: training weights carry the factor (PSUs of the stratum) / (PSUs in training) --
+  [PASS] fitted values equal glm() with those training weights  (largest difference 0.0e+00)
+  [PASS] and differ from fits with plain training weights, as they should
+  [PASS] estimates with the general between-PSU variance formula
+  [PASS] reported as outside the configuration the theory covers
+
+-- 12. saved folds, shared fits and old-style calls --
+  [PASS] the call without the added arguments gives the same TMLE row, folds and generator state
+  [PASS] and it is the fit of comparison 1
+  [PASS] same seed with the saved folds reproduces the fit exactly
+  [PASS] the saved folds are used under another seed and another weighting of the fits
+  [PASS] the AIPW row equals svyaipw() on the same folds (one learner, so no further randomness)
+  [PASS] strict mode refuses the default of five folds on two-PSU strata  (cf_folds = 5 cannot be honoured with folds of PSUs inside strata: the )
+  [PASS] without strict mode five folds become two, silently, as before; the fit says so in its new fields
+
+-- 13. the size of the application: 30 strata of two PSUs, about 175 persons each; rule (S), weighted fits, subpopulation --
+data set 2: 10477 persons | exposed 0.360 | outcome 0.383 | weight CV 0.70 | in `dom` 0.886
+
+-- 13. (details) --
+  rows analysed 9281 of 10477 | PSUs with analysed rows 60 | folds used 2 | scope: rule S, covered TRUE | package call 40 s
+  [PASS] the returned rows are the analysed rows of the design, in order
+  [PASS] exposure, outcome and weight returned with the fitted values are those of the data
+  [PASS] folds equal an independent draw with the same seed
+  [PASS] the fold of every PSU, as returned, is that partition
+  [PASS] rule (S): one PSU of every stratum with two analysed PSUs in each of two folds
+  [PASS] the encoded covariate columns are those the package reports
+  [PASS] out-of-fold outcome fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] out-of-fold propensity fits equal direct calls of the learners  (largest difference 0.0e+00)
+  [PASS] the generator is in the same state after the reference's fits as after the package call
+  [PASS] training weights, two PSUs per stratum: the weights over their mean (the factor is the constant 2)
+  reference fits 37 s
+  package:   TMLE 0.1238222543 (se 0.0101260073) | AIPW 0.1238146208 (se 0.0101198604) | fluctuation -0.001312, -0.004858
+  reference: TMLE 0.1238222543 (se 0.0101260073) | AIPW 0.1238146208 (se 0.0101198604) | fluctuation -0.001312, -0.004858
+  [PASS] truncated and clipped fitted values
+  [PASS] AIPW estimate  (difference 0.0e+00)
+  [PASS] AIPW variance estimate, on the full design  (difference 1.4e-20)
+  [PASS] TMLE estimate  (difference -1.6e-14)
+  [PASS] TMLE standard error, on the full design  (difference 3.3e-17)
+  [PASS] fluctuation  (largest difference 4.4e-14)
+  [PASS] score at zero, S_a(0), both arms  (largest difference 1.7e-18)
+  [PASS] information, J_a, both arms  (largest difference 0.0e+00)
+  [PASS] targeted fit, not clipped after targeting  (largest difference 3.2e-14)
+  [PASS] both targeting equations solved by the package  (scores at the fluctuation -1.6e-14, -3.7e-17)
+  [PASS] share of raw propensities outside the truncation bounds  (0.0000)
+  [PASS] internal bound of tmle as passed, and inactive  (0.00568 against a truncation level of 0.05)
+  [PASS] degrees of freedom: PSUs with analysed rows minus strata, for both  (30)
+  [PASS] interval: estimate plus or minus the t quantile times the standard error
+  [PASS] versions recorded with the fit
+
+== 262 checks: 262 passed, 0 failed ==
+The package and the reference agree to the stated tolerances in every comparison.

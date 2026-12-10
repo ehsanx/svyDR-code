@@ -1,0 +1,889 @@
+Main simulation
+Nominal coverage 0.95. Wilson limits use z = 2 and the effective number of replicates. Standard errors use population means.
+task manifest: 302 tasks, 4,750 population instances, 4 draws each: 19,000 underlying draws; some releases reuse the same draws
+aggregate: 48,000 saved estimator rows, 47,000 with a separate package fit and 1,000 reconstructed without one
+
+==================== PART I: implementation checks ====================
+tolerances: AIPW estimate and variance, S_a(0), J_a 1e-12; TMLE estimate and standard error 1e-8; fluctuation 1e-6; folds exact
+
+-- 1. The package against the reference, every fit (the shortcut rows of estimator 6 in E have no package fit of their own) --
+B 60, rule S, survey          4000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 7.6e-19, d_tmle 1.1e-09, d_tmle_se 6.3e-12, d_eps 3.4e-09, d_score0 6.9e-18, d_info 0.0e+00
+B 60, rule S, unweighted      4000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 8.7e-19, d_tmle 1.0e-09, d_tmle_se 7.6e-12, d_eps 3.3e-09, d_score0 6.9e-18, d_info 0.0e+00
+B 60, rule W, survey          1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 8.7e-19, d_tmle 9.8e-10, d_tmle_se 2.1e-12, d_eps 3.1e-09, d_score0 4.8e-18, d_info 0.0e+00
+E 60, rule S, survey          1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 9.8e-10, d_tmle_se 2.7e-12, d_eps 3.2e-09, d_score0 5.2e-18, d_info 0.0e+00
+E 60, rule S, unweighted      1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 7.6e-19, d_tmle 8.4e-10, d_tmle_se 8.5e-12, d_eps 2.7e-09, d_score0 6.9e-18, d_info 0.0e+00
+A 60, rule S, survey          4000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 9.7e-10, d_tmle_se 3.6e-12, d_eps 3.1e-09, d_score0 5.4e-18, d_info 0.0e+00
+A 60, rule S, unweighted      4000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 9.7e-10, d_tmle_se 2.9e-12, d_eps 3.3e-09, d_score0 6.9e-18, d_info 0.0e+00
+A 30, rule S, survey          2000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.6e-18, d_tmle 1.2e-09, d_tmle_se 3.9e-11, d_eps 3.9e-09, d_score0 6.9e-18, d_info 0.0e+00
+A 30, rule S, unweighted      2000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 1.7e-18, d_tmle 1.3e-09, d_tmle_se 1.8e-11, d_eps 4.2e-09, d_score0 6.9e-18, d_info 0.0e+00
+B 30, rule S, survey          2000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.4e-18, d_tmle 5.8e-09, d_tmle_se 6.2e-11, d_eps 4.6e-09, d_score0 7.4e-18, d_info 0.0e+00
+B 30, rule S, unweighted      2000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.4e-18, d_tmle 1.6e-09, d_tmle_se 6.5e-11, d_eps 3.5e-09, d_score0 1.4e-17, d_info 0.0e+00
+E 30, rule S, survey          1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.6e-18, d_tmle 4.0e-09, d_tmle_se 5.8e-11, d_eps 3.7e-09, d_score0 1.4e-17, d_info 0.0e+00
+E 30, rule S, unweighted      1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.2e-18, d_tmle 1.5e-09, d_tmle_se 6.0e-11, d_eps 3.5e-09, d_score0 1.0e-17, d_info 0.0e+00
+C 60, rule S, survey          1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 4.2e-15, d_tmle_se 8.7e-17, d_eps 3.4e-15, d_score0 5.6e-18, d_info 0.0e+00
+C 60, rule S, unweighted      1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 7.6e-19, d_tmle 7.6e-13, d_tmle_se 1.8e-14, d_eps 5.8e-13, d_score0 2.8e-17, d_info 0.0e+00
+C 30, rule S, survey          1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 1.5e-18, d_tmle 2.4e-14, d_tmle_se 1.2e-15, d_eps 2.0e-14, d_score0 6.9e-18, d_info 0.0e+00
+C 30, rule S, unweighted      1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 3.0e-18, d_tmle 1.3e-12, d_tmle_se 2.4e-14, d_eps 1.0e-12, d_score0 2.8e-17, d_info 0.0e+00
+E4 60, rule S, survey         1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 7.6e-19, d_tmle 9.4e-10, d_tmle_se 1.9e-12, d_eps 3.1e-09, d_score0 6.9e-18, d_info 0.0e+00
+E4 60, rule S, unweighted     1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 8.7e-10, d_tmle_se 1.2e-11, d_eps 2.8e-09, d_score0 6.9e-18, d_info 0.0e+00
+E4w 60, rule S, survey        1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 8.5e-10, d_tmle_se 1.8e-12, d_eps 2.8e-09, d_score0 5.2e-18, d_info 0.0e+00
+E4w 60, rule S, unweighted    1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 8.7e-10, d_tmle_se 6.8e-12, d_eps 2.9e-09, d_score0 6.9e-18, d_info 0.0e+00
+E4 30, rule S, survey         1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.6e-18, d_tmle 5.1e-09, d_tmle_se 6.1e-11, d_eps 4.1e-09, d_score0 1.4e-17, d_info 0.0e+00
+E4 30, rule S, unweighted     1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.2e-18, d_tmle 1.6e-09, d_tmle_se 6.0e-11, d_eps 3.5e-09, d_score0 6.9e-18, d_info 0.0e+00
+E4w 30, rule S, survey        1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 2.2e-18, d_tmle 1.4e-09, d_tmle_se 6.2e-11, d_eps 3.5e-09, d_score0 8.7e-18, d_info 0.0e+00
+E4w 30, rule S, unweighted    1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 1.5e-18, d_tmle 1.7e-09, d_tmle_se 6.6e-11, d_eps 3.4e-09, d_score0 1.4e-17, d_info 0.0e+00
+stress-A 60, rule S, survey   1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 4.3e-19, d_tmle 9.0e-10, d_tmle_se 1.9e-13, d_eps 2.9e-09, d_score0 5.2e-18, d_info 0.0e+00
+stress-A 60, rule S, unweighted  1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 1.1e-09, d_tmle_se 9.1e-13, d_eps 3.8e-09, d_score0 6.9e-18, d_info 0.0e+00
+stress-A 30, rule S, survey   1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 1.7e-18, d_tmle 1.2e-09, d_tmle_se 1.0e-11, d_eps 3.8e-09, d_score0 6.9e-18, d_info 0.0e+00
+stress-A 30, rule S, unweighted  1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 3.3e-18, d_tmle 1.3e-09, d_tmle_se 6.2e-12, d_eps 4.4e-09, d_score0 6.9e-18, d_info 0.0e+00
+stress-B 60, rule S, survey   1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 9.4e-10, d_tmle_se 2.3e-12, d_eps 3.1e-09, d_score0 5.2e-18, d_info 0.0e+00
+stress-B 60, rule S, unweighted  1000 fits | over a tolerance: 0 | largest: d_aipw 0.0e+00, d_aipw_var 6.5e-19, d_tmle 1.2e-09, d_tmle_se 6.1e-12, d_eps 3.8e-09, d_score0 6.9e-18, d_info 0.0e+00
+
+-- 2. Folds and flags over all 47000 package fits --
+folds equal to an independent draw: 47000 | g share equal: 47000 | fold rule asserted: 47000 | covered configuration: 47000 | df = blocks/2: 47000
+both targeting equations solved: 47000 | fluctuation within the truncation level: 44913 | largest score left 6.4e-09
+fits without the flag 'within', by cell:
+                         fitcell within
+        A 30, rule S, unweighted     11
+            B 30, rule S, survey      1
+        B 30, rule S, unweighted     19
+        C 30, rule S, unweighted   1000
+        C 60, rule S, unweighted   1000
+        E 30, rule S, unweighted     12
+       E4 30, rule S, unweighted     11
+      E4w 30, rule S, unweighted     10
+ stress-A 30, rule S, unweighted     20
+ stress-A 60, rule S, unweighted      1
+ stress-B 60, rule S, unweighted      2
+direct refits of the learners (first sample of every 50th population): 115, largest difference 0.0e+00
+raw outcome predictions outside the clipping bounds: 0 fits | largest share of raw propensities outside the bounds 0.0337; smallest raw propensity 0.0191
+
+-- 3. Warnings, by message and cell --
+                                   message        cell fits
+ non-integer #successes in a binomial glm!        A 30 2000
+ non-integer #successes in a binomial glm!        A 60 4000
+ non-integer #successes in a binomial glm!        B 30 2000
+ non-integer #successes in a binomial glm!        B 60 5000
+ non-integer #successes in a binomial glm!        C 30 1000
+ non-integer #successes in a binomial glm!        C 60 1000
+ non-integer #successes in a binomial glm!        E 30 1000
+ non-integer #successes in a binomial glm!        E 60 1000
+ non-integer #successes in a binomial glm!       E4 30 1000
+ non-integer #successes in a binomial glm!       E4 60 1000
+ non-integer #successes in a binomial glm!      E4w 30 1000
+ non-integer #successes in a binomial glm!      E4w 60 1000
+ non-integer #successes in a binomial glm! stress-A 30 1000
+ non-integer #successes in a binomial glm! stress-A 60 1000
+ non-integer #successes in a binomial glm! stress-B 60 1000
+
+-- 4. Targets of Section 2 (one row per replicate) --
+B 60         exposure 0.2200 outcome 0.4098 in the populations | n 10560 to 10560, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.617
+E 60         exposure 0.2200 outcome 0.4097 in the populations | n 10560 to 10560, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.616
+A 60         exposure 0.2200 outcome 0.4098 in the populations | n 10560 to 10560, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.617
+A 30         exposure 0.2202 outcome 0.4098 in the populations | n 5280 to 5280, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.617
+B 30         exposure 0.2202 outcome 0.4099 in the populations | n 5280 to 5280, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.617
+E 30         exposure 0.2204 outcome 0.4094 in the populations | n 5280 to 5280, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.617
+C 60         exposure 0.2200 outcome 0.4096 in the populations | n 10560 to 10560, persons per PSU 176 to 176 | weight CV 1.20 | g0 0.063 to 0.617
+C 30         exposure 0.2204 outcome 0.4099 in the populations | n 5280 to 5280, persons per PSU 176 to 176 | weight CV 1.20 | g0 0.063 to 0.617
+E4 60        exposure 0.2200 outcome 0.4098 in the populations | n 10560 to 10560, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.616
+E4w 60       exposure 0.2200 outcome 0.4098 in the populations | n 10560 to 10560, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.616
+E4 30        exposure 0.2204 outcome 0.4094 in the populations | n 5280 to 5280, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.617
+E4w 30       exposure 0.2204 outcome 0.4094 in the populations | n 5280 to 5280, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.063 to 0.617
+stress-A 60  exposure 0.2196 outcome 0.4105 in the populations | n 10560 to 10560, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.071 to 0.654
+stress-A 30  exposure 0.2196 outcome 0.4099 in the populations | n 5280 to 5280, persons per PSU 176 to 176 | weight CV 1.09 | g0 0.071 to 0.653
+stress-B 60  exposure 0.2211 outcome 0.4119 in the populations | n 10554 to 10560, persons per PSU 170 to 176 | weight CV 1.12 | g0 0.071 to 0.655
+
+-- 5. Time and memory --
+        cell rule         nw mean seconds per fit
+        A 30    S     survey             14.15553
+        A 60    S     survey             24.15435
+        B 30    S     survey             14.20141
+        B 60    S     survey             25.31480
+        C 30    S     survey             14.19378
+        C 60    S     survey             24.06955
+        E 30    S     survey             14.06031
+        E 60    S     survey             28.31060
+       E4 30    S     survey             14.24022
+       E4 60    S     survey             24.15509
+      E4w 30    S     survey             14.08212
+      E4w 60    S     survey             24.13608
+ stress-A 30    S     survey             13.89246
+ stress-A 60    S     survey             22.84335
+ stress-B 60    S     survey             23.80033
+        B 60    W     survey            106.01040
+        A 30    S unweighted             13.88029
+        A 60    S unweighted             23.64144
+        B 30    S unweighted             14.02337
+        B 60    S unweighted             25.00561
+        C 30    S unweighted             14.02348
+        C 60    S unweighted             24.25496
+        E 30    S unweighted             13.64946
+        E 60    S unweighted             28.03393
+       E4 30    S unweighted             14.26689
+       E4 60    S unweighted             24.45439
+      E4w 30    S unweighted             13.66961
+      E4w 60    S unweighted             23.47173
+ stress-A 30    S unweighted             13.34411
+ stress-A 60    S unweighted             22.94204
+ stress-B 60    S unweighted             23.26134
+processor-hours in fits 290, in replicates 429 | largest peak memory of a replicate: R 552 MB, resident 604 MB
+
+==================== PART II: the estimators ====================
+Coverage: estimate (Monte Carlo standard error) [Wilson limits].
+Part III summarizes the 60-block baseline settings.
+
+-- baseline, scenario A, 60 blocks --
+1 oracle: 4000 replicates, 1000 populations
+   model centre:  bias -0.00001 (0.00034)  sd 0.01957  mean variance estimate / MSE 1.036 (0.023)
+   design centre: bias +0.00005 (0.00031)  sd of (estimate - centre) 0.01911  mean variance estimate / MSE 1.086 (0.024)
+   coverage, t on 30 df:  model centre 0.9555 (0.0032) [0.9487, 0.9615] | design centre 0.9593 (0.0030) [0.9527, 0.9649]
+   coverage, normal:      model centre 0.9485 (0.0035) [0.9411, 0.9550] | design centre 0.9540 (0.0032) [0.9471, 0.9601]
+   effective replicates and intraclass correlation (t, model centre): 4187, -0.015
+   (design centre - model centre) / se: mean -0.003, sd 0.238
+2 AIPW, rule (S), weighted fits: 4000 replicates, 1000 populations
+   model centre:  bias -0.00002 (0.00034)  sd 0.01998  mean variance estimate / MSE 1.025 (0.022)
+   design centre: bias +0.00004 (0.00031)  sd of (estimate - centre) 0.01950  mean variance estimate / MSE 1.076 (0.023)
+   coverage, t on 30 df:  model centre 0.9520 (0.0033) [0.9449, 0.9582] | design centre 0.9557 (0.0032) [0.9489, 0.9617]
+   coverage, normal:      model centre 0.9427 (0.0036) [0.9350, 0.9496] | design centre 0.9505 (0.0033) [0.9434, 0.9568]
+   effective replicates and intraclass correlation (t, model centre): 4171, -0.014
+   distance from the oracle / se: mean -0.0007 (0.0028), root mean square 0.179, 90th percentile of |.| 0.288
+   (design centre - model centre) / se: mean -0.003, sd 0.235
+3 TMLE, rule (S), weighted fits (the application's): 4000 replicates, 1000 populations
+   model centre:  bias -0.00004 (0.00034)  sd 0.01992  mean variance estimate / MSE 1.029 (0.022)
+   design centre: bias +0.00003 (0.00031)  sd of (estimate - centre) 0.01944  mean variance estimate / MSE 1.080 (0.023)
+   coverage, t on 30 df:  model centre 0.9530 (0.0033) [0.9460, 0.9591] | design centre 0.9563 (0.0032) [0.9495, 0.9622]
+   coverage, normal:      model centre 0.9425 (0.0036) [0.9348, 0.9493] | design centre 0.9507 (0.0033) [0.9436, 0.9570]
+   effective replicates and intraclass correlation (t, model centre): 4147, -0.012
+   distance from the oracle / se: mean -0.0015 (0.0027), root mean square 0.172, 90th percentile of |.| 0.281
+   TMLE - AIPW on the same fits / se: mean -0.0008, largest |.| 0.154 | fluctuation: mean 0.0047, largest 0.0255
+   (design centre - model centre) / se: mean -0.003, sd 0.235
+4 AIPW, rule (S), unweighted fits: 4000 replicates, 1000 populations
+   model centre:  bias -0.00004 (0.00034)  sd 0.01983  mean variance estimate / MSE 1.027 (0.022)
+   design centre: bias +0.00002 (0.00031)  sd of (estimate - centre) 0.01936  mean variance estimate / MSE 1.078 (0.023)
+   coverage, t on 30 df:  model centre 0.9545 (0.0033) [0.9475, 0.9606] | design centre 0.9573 (0.0032) [0.9504, 0.9632]
+   coverage, normal:      model centre 0.9457 (0.0035) [0.9383, 0.9524] | design centre 0.9490 (0.0035) [0.9416, 0.9555]
+   effective replicates and intraclass correlation (t, model centre): 4015, -0.001
+   distance from the oracle / se: mean -0.0017 (0.0023), root mean square 0.143, 90th percentile of |.| 0.231
+   (design centre - model centre) / se: mean -0.003, sd 0.236
+5 TMLE, rule (S), unweighted fits: 4000 replicates, 1000 populations
+   model centre:  bias -0.00004 (0.00034)  sd 0.01972  mean variance estimate / MSE 1.036 (0.022)
+   design centre: bias +0.00003 (0.00031)  sd of (estimate - centre) 0.01924  mean variance estimate / MSE 1.088 (0.023)
+   coverage, t on 30 df:  model centre 0.9543 (0.0033) [0.9472, 0.9604] | design centre 0.9587 (0.0031) [0.9521, 0.9645]
+   coverage, normal:      model centre 0.9467 (0.0035) [0.9393, 0.9533] | design centre 0.9493 (0.0034) [0.9419, 0.9557]
+   effective replicates and intraclass correlation (t, model centre): 4022, -0.002
+   distance from the oracle / se: mean -0.0012 (0.0022), root mean square 0.140, 90th percentile of |.| 0.227
+   TMLE - AIPW on the same fits / se: mean +0.0004, largest |.| 0.187 | fluctuation: mean 0.0116, largest 0.0422
+   (design centre - model centre) / se: mean -0.003, sd 0.237
+
+-- baseline, scenario A, 30 blocks --
+1 oracle: 2000 replicates, 500 populations
+   model centre:  bias +0.00064 (0.00064)  sd 0.02773  mean variance estimate / MSE 1.022 (0.033)
+   design centre: bias +0.00072 (0.00059)  sd of (estimate - centre) 0.02725  mean variance estimate / MSE 1.058 (0.034)
+   coverage, t on 15 df:  model centre 0.9520 (0.0047) [0.9416, 0.9606] | design centre 0.9550 (0.0047) [0.9445, 0.9636]
+   coverage, normal:      model centre 0.9375 (0.0052) [0.9262, 0.9472] | design centre 0.9395 (0.0053) [0.9279, 0.9493]
+   effective replicates and intraclass correlation (t, model centre): 2037, -0.006
+   (design centre - model centre) / se: mean -0.004, sd 0.241
+2 AIPW, rule (S), weighted fits: 2000 replicates, 500 populations
+   model centre:  bias +0.00100 (0.00066)  sd 0.02866  mean variance estimate / MSE 1.010 (0.033)
+   design centre: bias +0.00109 (0.00061)  sd of (estimate - centre) 0.02816  mean variance estimate / MSE 1.046 (0.034)
+   coverage, t on 15 df:  model centre 0.9535 (0.0046) [0.9435, 0.9618] | design centre 0.9565 (0.0047) [0.9460, 0.9650]
+   coverage, normal:      model centre 0.9365 (0.0055) [0.9247, 0.9466] | design centre 0.9395 (0.0055) [0.9275, 0.9496]
+   effective replicates and intraclass correlation (t, model centre): 2115, -0.018
+   distance from the oracle / se: mean +0.0098 (0.0059), root mean square 0.254, 90th percentile of |.| 0.412
+   (design centre - model centre) / se: mean -0.004, sd 0.235
+3 TMLE, rule (S), weighted fits (the application's): 2000 replicates, 500 populations
+   model centre:  bias +0.00090 (0.00065)  sd 0.02842  mean variance estimate / MSE 1.022 (0.033)
+   design centre: bias +0.00099 (0.00061)  sd of (estimate - centre) 0.02793  mean variance estimate / MSE 1.058 (0.034)
+   coverage, t on 15 df:  model centre 0.9535 (0.0046) [0.9435, 0.9618] | design centre 0.9580 (0.0047) [0.9476, 0.9664]
+   coverage, normal:      model centre 0.9370 (0.0054) [0.9252, 0.9470] | design centre 0.9410 (0.0055) [0.9290, 0.9510]
+   effective replicates and intraclass correlation (t, model centre): 2115, -0.018
+   distance from the oracle / se: mean +0.0065 (0.0056), root mean square 0.240, 90th percentile of |.| 0.396
+   TMLE - AIPW on the same fits / se: mean -0.0035, largest |.| 0.385 | fluctuation: mean 0.0079, largest 0.0292
+   (design centre - model centre) / se: mean -0.004, sd 0.236
+4 AIPW, rule (S), unweighted fits: 2000 replicates, 500 populations
+   model centre:  bias +0.00089 (0.00065)  sd 0.02841  mean variance estimate / MSE 1.007 (0.033)
+   design centre: bias +0.00098 (0.00061)  sd of (estimate - centre) 0.02792  mean variance estimate / MSE 1.042 (0.034)
+   coverage, t on 15 df:  model centre 0.9520 (0.0047) [0.9416, 0.9606] | design centre 0.9565 (0.0047) [0.9461, 0.9650]
+   coverage, normal:      model centre 0.9365 (0.0055) [0.9246, 0.9466] | design centre 0.9415 (0.0053) [0.9300, 0.9512]
+   effective replicates and intraclass correlation (t, model centre): 2037, -0.006
+   distance from the oracle / se: mean +0.0070 (0.0049), root mean square 0.207, 90th percentile of |.| 0.330
+   (design centre - model centre) / se: mean -0.004, sd 0.238
+5 TMLE, rule (S), unweighted fits: 2000 replicates, 500 populations
+   model centre:  bias +0.00087 (0.00065)  sd 0.02806  mean variance estimate / MSE 1.026 (0.033)
+   design centre: bias +0.00096 (0.00060)  sd of (estimate - centre) 0.02757  mean variance estimate / MSE 1.063 (0.035)
+   coverage, t on 15 df:  model centre 0.9540 (0.0046) [0.9439, 0.9624] | design centre 0.9575 (0.0047) [0.9472, 0.9659]
+   coverage, normal:      model centre 0.9375 (0.0054) [0.9257, 0.9475] | design centre 0.9425 (0.0052) [0.9312, 0.9521]
+   effective replicates and intraclass correlation (t, model centre): 2059, -0.010
+   distance from the oracle / se: mean +0.0067 (0.0047), root mean square 0.199, 90th percentile of |.| 0.319
+   TMLE - AIPW on the same fits / se: mean -0.0004, largest |.| 0.347 | fluctuation: mean 0.0173, largest 0.0676
+   (design centre - model centre) / se: mean -0.004, sd 0.238
+
+-- baseline, scenario B, 60 blocks --
+1 oracle: 4000 replicates, 1000 populations
+   model centre:  bias +0.00026 (0.00041)  sd 0.02133  mean variance estimate / MSE 1.006 (0.022)
+   design centre: bias +0.00013 (0.00031)  sd of (estimate - centre) 0.01966  mean variance estimate / MSE 1.184 (0.025)
+   coverage, t on 30 df:  model centre 0.9515 (0.0033) [0.9444, 0.9578] | design centre 0.9647 (0.0029) [0.9586, 0.9700]
+   coverage, normal:      model centre 0.9400 (0.0037) [0.9321, 0.9470] | design centre 0.9587 (0.0031) [0.9520, 0.9646]
+   effective replicates and intraclass correlation (t, model centre): 4136, -0.011
+   (design centre - model centre) / se: mean +0.007, sd 0.419
+2 AIPW, rule (S), weighted fits: 4000 replicates, 1000 populations
+   model centre:  bias +0.00033 (0.00042)  sd 0.02186  mean variance estimate / MSE 0.989 (0.022)
+   design centre: bias +0.00020 (0.00032)  sd of (estimate - centre) 0.02022  mean variance estimate / MSE 1.156 (0.025)
+   coverage, t on 30 df:  model centre 0.9480 (0.0035) [0.9404, 0.9546] | design centre 0.9650 (0.0030) [0.9586, 0.9705]
+   coverage, normal:      model centre 0.9390 (0.0038) [0.9310, 0.9462] | design centre 0.9575 (0.0032) [0.9506, 0.9635]
+   effective replicates and intraclass correlation (t, model centre): 3925, 0.006
+   distance from the oracle / se: mean +0.0026 (0.0031), root mean square 0.193, 90th percentile of |.| 0.316
+   (design centre - model centre) / se: mean +0.007, sd 0.413
+3 TMLE, rule (S), weighted fits (the application's): 4000 replicates, 1000 populations
+   model centre:  bias +0.00031 (0.00042)  sd 0.02179  mean variance estimate / MSE 0.993 (0.022)
+   design centre: bias +0.00018 (0.00032)  sd of (estimate - centre) 0.02014  mean variance estimate / MSE 1.162 (0.025)
+   coverage, t on 30 df:  model centre 0.9487 (0.0035) [0.9413, 0.9553] | design centre 0.9650 (0.0029) [0.9586, 0.9704]
+   coverage, normal:      model centre 0.9395 (0.0038) [0.9315, 0.9466] | design centre 0.9583 (0.0032) [0.9514, 0.9642]
+   effective replicates and intraclass correlation (t, model centre): 3986, 0.001
+   distance from the oracle / se: mean +0.0018 (0.0030), root mean square 0.186, 90th percentile of |.| 0.306
+   TMLE - AIPW on the same fits / se: mean -0.0008, largest |.| 0.361 | fluctuation: mean 0.0051, largest 0.0281
+   (design centre - model centre) / se: mean +0.007, sd 0.413
+4 AIPW, rule (S), unweighted fits: 4000 replicates, 1000 populations
+   model centre:  bias +0.00029 (0.00041)  sd 0.02172  mean variance estimate / MSE 0.989 (0.022)
+   design centre: bias +0.00015 (0.00032)  sd of (estimate - centre) 0.02006  mean variance estimate / MSE 1.160 (0.025)
+   coverage, t on 30 df:  model centre 0.9473 (0.0035) [0.9397, 0.9539] | design centre 0.9653 (0.0029) [0.9589, 0.9707]
+   coverage, normal:      model centre 0.9407 (0.0037) [0.9329, 0.9477] | design centre 0.9567 (0.0033) [0.9497, 0.9628]
+   effective replicates and intraclass correlation (t, model centre): 3984, 0.001
+   distance from the oracle / se: mean +0.0006 (0.0026), root mean square 0.165, 90th percentile of |.| 0.265
+   (design centre - model centre) / se: mean +0.007, sd 0.415
+5 TMLE, rule (S), unweighted fits: 4000 replicates, 1000 populations
+   model centre:  bias +0.00029 (0.00041)  sd 0.02159  mean variance estimate / MSE 0.999 (0.022)
+   design centre: bias +0.00016 (0.00032)  sd of (estimate - centre) 0.01992  mean variance estimate / MSE 1.174 (0.025)
+   coverage, t on 30 df:  model centre 0.9490 (0.0035) [0.9415, 0.9556] | design centre 0.9653 (0.0029) [0.9589, 0.9707]
+   coverage, normal:      model centre 0.9405 (0.0037) [0.9327, 0.9475] | design centre 0.9560 (0.0033) [0.9489, 0.9622]
+   effective replicates and intraclass correlation (t, model centre): 3900, 0.009
+   distance from the oracle / se: mean +0.0011 (0.0025), root mean square 0.160, 90th percentile of |.| 0.258
+   TMLE - AIPW on the same fits / se: mean +0.0005, largest |.| 0.456 | fluctuation: mean 0.0119, largest 0.0419
+   (design centre - model centre) / se: mean +0.007, sd 0.416
+6 TMLE, rule (W), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00173 (0.00085)  sd 0.02113  mean variance estimate / MSE 1.042 (0.047)
+   design centre: bias +0.00096 (0.00065)  sd of (estimate - centre) 0.01935  mean variance estimate / MSE 1.247 (0.056)
+   coverage, t on 30 df:  model centre 0.9480 (0.0067) [0.9328, 0.9599] | design centre 0.9650 (0.0057) [0.9518, 0.9747]
+   coverage, normal:      model centre 0.9420 (0.0073) [0.9257, 0.9549] | design centre 0.9600 (0.0060) [0.9462, 0.9703]
+   effective replicates and intraclass correlation (t, model centre): 1087, -0.027
+   distance from the oracle / se: mean +0.0007 (0.0028), root mean square 0.092, 90th percentile of |.| 0.143
+   TMLE - AIPW on the same fits / se: mean -0.0001, largest |.| 0.046 | fluctuation: mean 0.0035, largest 0.0129
+   (design centre - model centre) / se: mean +0.034, sd 0.411
+
+-- baseline, scenario B, 30 blocks --
+1 oracle: 2000 replicates, 500 populations
+   model centre:  bias +0.00085 (0.00079)  sd 0.02953  mean variance estimate / MSE 1.034 (0.036)
+   design centre: bias +0.00071 (0.00058)  sd of (estimate - centre) 0.02698  mean variance estimate / MSE 1.239 (0.040)
+   coverage, t on 15 df:  model centre 0.9525 (0.0050) [0.9414, 0.9616] | design centre 0.9700 (0.0038) [0.9613, 0.9768]
+   coverage, normal:      model centre 0.9370 (0.0056) [0.9249, 0.9473] | design centre 0.9560 (0.0048) [0.9455, 0.9646]
+   effective replicates and intraclass correlation (t, model centre): 1789, 0.039
+   (design centre - model centre) / se: mean +0.005, sd 0.447
+2 AIPW, rule (S), weighted fits: 2000 replicates, 500 populations
+   model centre:  bias +0.00131 (0.00082)  sd 0.03093  mean variance estimate / MSE 1.003 (0.035)
+   design centre: bias +0.00117 (0.00062)  sd of (estimate - centre) 0.02855  mean variance estimate / MSE 1.177 (0.040)
+   coverage, t on 15 df:  model centre 0.9505 (0.0052) [0.9391, 0.9599] | design centre 0.9675 (0.0041) [0.9581, 0.9748]
+   coverage, normal:      model centre 0.9300 (0.0061) [0.9167, 0.9413] | design centre 0.9525 (0.0051) [0.9413, 0.9617]
+   effective replicates and intraclass correlation (t, model centre): 1749, 0.048
+   distance from the oracle / se: mean +0.0131 (0.0062), root mean square 0.278, 90th percentile of |.| 0.440
+   (design centre - model centre) / se: mean +0.004, sd 0.433
+3 TMLE, rule (S), weighted fits (the application's): 2000 replicates, 500 populations
+   model centre:  bias +0.00119 (0.00081)  sd 0.03061  mean variance estimate / MSE 1.017 (0.036)
+   design centre: bias +0.00105 (0.00061)  sd of (estimate - centre) 0.02822  mean variance estimate / MSE 1.197 (0.040)
+   coverage, t on 15 df:  model centre 0.9485 (0.0052) [0.9370, 0.9580] | design centre 0.9690 (0.0041) [0.9598, 0.9762]
+   coverage, normal:      model centre 0.9310 (0.0061) [0.9178, 0.9422] | design centre 0.9540 (0.0050) [0.9428, 0.9631]
+   effective replicates and intraclass correlation (t, model centre): 1776, 0.042
+   distance from the oracle / se: mean +0.0097 (0.0058), root mean square 0.259, 90th percentile of |.| 0.409
+   TMLE - AIPW on the same fits / se: mean -0.0039, largest |.| 0.421 | fluctuation: mean 0.0088, largest 0.0504
+   (design centre - model centre) / se: mean +0.004, sd 0.434
+4 AIPW, rule (S), unweighted fits: 2000 replicates, 500 populations
+   model centre:  bias +0.00114 (0.00082)  sd 0.03069  mean variance estimate / MSE 0.997 (0.035)
+   design centre: bias +0.00100 (0.00061)  sd of (estimate - centre) 0.02826  mean variance estimate / MSE 1.177 (0.040)
+   coverage, t on 15 df:  model centre 0.9515 (0.0052) [0.9400, 0.9609] | design centre 0.9675 (0.0041) [0.9581, 0.9748]
+   coverage, normal:      model centre 0.9300 (0.0061) [0.9167, 0.9413] | design centre 0.9530 (0.0051) [0.9418, 0.9621]
+   effective replicates and intraclass correlation (t, model centre): 1703, 0.058
+   distance from the oracle / se: mean +0.0078 (0.0055), root mean square 0.239, 90th percentile of |.| 0.367
+   (design centre - model centre) / se: mean +0.004, sd 0.438
+5 TMLE, rule (S), unweighted fits: 2000 replicates, 500 populations
+   model centre:  bias +0.00110 (0.00081)  sd 0.03024  mean variance estimate / MSE 1.021 (0.036)
+   design centre: bias +0.00096 (0.00060)  sd of (estimate - centre) 0.02777  mean variance estimate / MSE 1.210 (0.041)
+   coverage, t on 15 df:  model centre 0.9510 (0.0053) [0.9392, 0.9606] | design centre 0.9680 (0.0041) [0.9587, 0.9753]
+   coverage, normal:      model centre 0.9340 (0.0060) [0.9210, 0.9450] | design centre 0.9545 (0.0050) [0.9435, 0.9634]
+   effective replicates and intraclass correlation (t, model centre): 1649, 0.071
+   distance from the oracle / se: mean +0.0070 (0.0052), root mean square 0.226, 90th percentile of |.| 0.355
+   TMLE - AIPW on the same fits / se: mean -0.0012, largest |.| 0.274 | fluctuation: mean 0.0175, largest 0.0641
+   (design centre - model centre) / se: mean +0.005, sd 0.439
+
+-- baseline, scenario C, 60 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00004 (0.00071)  sd 0.01966  mean variance estimate / MSE 1.019 (0.054)
+   design centre: bias +0.00004 (0.00062)  sd of (estimate - centre) 0.01892  mean variance estimate / MSE 1.100 (0.054)
+   coverage, t on 30 df:  model centre 0.9520 (0.0071) [0.9356, 0.9644] | design centre 0.9550 (0.0069) [0.9392, 0.9669]
+   coverage, normal:      model centre 0.9420 (0.0078) [0.9244, 0.9557] | design centre 0.9460 (0.0072) [0.9296, 0.9588]
+   effective replicates and intraclass correlation (t, model centre): 896, 0.039
+   (design centre - model centre) / se: mean +0.003, sd 0.259
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias -0.00029 (0.00072)  sd 0.02002  mean variance estimate / MSE 1.015 (0.054)
+   design centre: bias -0.00029 (0.00063)  sd of (estimate - centre) 0.01926  mean variance estimate / MSE 1.097 (0.055)
+   coverage, t on 30 df:  model centre 0.9520 (0.0073) [0.9352, 0.9646] | design centre 0.9500 (0.0072) [0.9335, 0.9626]
+   coverage, normal:      model centre 0.9420 (0.0081) [0.9237, 0.9561] | design centre 0.9480 (0.0073) [0.9314, 0.9608]
+   effective replicates and intraclass correlation (t, model centre): 862, 0.053
+   distance from the oracle / se: mean -0.0169 (0.0063), root mean square 0.184, 90th percentile of |.| 0.289
+   (design centre - model centre) / se: mean +0.002, sd 0.254
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias -0.00026 (0.00071)  sd 0.01995  mean variance estimate / MSE 1.020 (0.054)
+   design centre: bias -0.00025 (0.00062)  sd of (estimate - centre) 0.01918  mean variance estimate / MSE 1.104 (0.055)
+   coverage, t on 30 df:  model centre 0.9530 (0.0072) [0.9363, 0.9655] | design centre 0.9500 (0.0072) [0.9335, 0.9626]
+   coverage, normal:      model centre 0.9430 (0.0079) [0.9251, 0.9568] | design centre 0.9480 (0.0073) [0.9314, 0.9608]
+   effective replicates and intraclass correlation (t, model centre): 855, 0.056
+   distance from the oracle / se: mean -0.0157 (0.0060), root mean square 0.177, 90th percentile of |.| 0.281
+   TMLE - AIPW on the same fits / se: mean +0.0018, largest |.| 0.162 | fluctuation: mean 0.0047, largest 0.0252
+   (design centre - model centre) / se: mean +0.002, sd 0.255
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00514 (0.00079)  sd 0.02205  mean variance estimate / MSE 1.052 (0.056)
+   design centre: bias +0.00514 (0.00069)  sd of (estimate - centre) 0.02123  mean variance estimate / MSE 1.130 (0.056)
+   coverage, t on 30 df:  model centre 0.9570 (0.0071) [0.9405, 0.9690] | design centre 0.9620 (0.0064) [0.9471, 0.9728]
+   coverage, normal:      model centre 0.9490 (0.0075) [0.9317, 0.9621] | design centre 0.9520 (0.0069) [0.9363, 0.9640]
+   effective replicates and intraclass correlation (t, model centre): 826, 0.070
+   distance from the oracle / se: mean +0.2286 (0.0060), root mean square 0.290, 90th percentile of |.| 0.446
+   (design centre - model centre) / se: mean +0.003, sd 0.220
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00124 (0.00071)  sd 0.01967  mean variance estimate / MSE 0.984 (0.053)
+   design centre: bias +0.00125 (0.00062)  sd of (estimate - centre) 0.01890  mean variance estimate / MSE 1.066 (0.053)
+   coverage, t on 30 df:  model centre 0.9510 (0.0072) [0.9345, 0.9635] | design centre 0.9520 (0.0071) [0.9356, 0.9644]
+   coverage, normal:      model centre 0.9420 (0.0081) [0.9237, 0.9561] | design centre 0.9440 (0.0075) [0.9271, 0.9571]
+   effective replicates and intraclass correlation (t, model centre): 903, 0.036
+   distance from the oracle / se: mean +0.0607 (0.0054), root mean square 0.177, 90th percentile of |.| 0.271
+   TMLE - AIPW on the same fits / se: mean -0.2062, largest |.| 1.266 | fluctuation: mean 0.5171, largest 0.5493
+   (design centre - model centre) / se: mean +0.003, sd 0.263
+
+-- baseline, scenario C, 30 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias -0.00007 (0.00100)  sd 0.02812  mean variance estimate / MSE 1.002 (0.045)
+   design centre: bias +0.00014 (0.00092)  sd of (estimate - centre) 0.02742  mean variance estimate / MSE 1.054 (0.049)
+   coverage, t on 15 df:  model centre 0.9510 (0.0073) [0.9342, 0.9637] | design centre 0.9530 (0.0071) [0.9367, 0.9653]
+   coverage, normal:      model centre 0.9210 (0.0090) [0.9012, 0.9371] | design centre 0.9350 (0.0083) [0.9164, 0.9497]
+   effective replicates and intraclass correlation (t, model centre): 869, 0.050
+   (design centre - model centre) / se: mean -0.007, sd 0.237
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias -0.00048 (0.00101)  sd 0.02926  mean variance estimate / MSE 0.977 (0.044)
+   design centre: bias -0.00026 (0.00093)  sd of (estimate - centre) 0.02856  mean variance estimate / MSE 1.026 (0.047)
+   coverage, t on 15 df:  model centre 0.9400 (0.0080) [0.9219, 0.9541] | design centre 0.9510 (0.0073) [0.9342, 0.9637]
+   coverage, normal:      model centre 0.9170 (0.0089) [0.8973, 0.9332] | design centre 0.9240 (0.0087) [0.9048, 0.9396]
+   effective replicates and intraclass correlation (t, model centre): 883, 0.044
+   distance from the oracle / se: mean -0.0125 (0.0074), root mean square 0.244, 90th percentile of |.| 0.387
+   (design centre - model centre) / se: mean -0.008, sd 0.231
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias -0.00042 (0.00101)  sd 0.02900  mean variance estimate / MSE 0.989 (0.045)
+   design centre: bias -0.00021 (0.00092)  sd of (estimate - centre) 0.02830  mean variance estimate / MSE 1.039 (0.048)
+   coverage, t on 15 df:  model centre 0.9440 (0.0079) [0.9261, 0.9577] | design centre 0.9530 (0.0072) [0.9363, 0.9655]
+   coverage, normal:      model centre 0.9180 (0.0089) [0.8984, 0.9341] | design centre 0.9250 (0.0086) [0.9058, 0.9405]
+   effective replicates and intraclass correlation (t, model centre): 857, 0.056
+   distance from the oracle / se: mean -0.0114 (0.0069), root mean square 0.228, 90th percentile of |.| 0.358
+   TMLE - AIPW on the same fits / se: mean +0.0020, largest |.| 0.288 | fluctuation: mean 0.0082, largest 0.0268
+   (design centre - model centre) / se: mean -0.008, sd 0.231
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00445 (0.00110)  sd 0.03166  mean variance estimate / MSE 1.084 (0.051)
+   design centre: bias +0.00466 (0.00101)  sd of (estimate - centre) 0.03091  mean variance estimate / MSE 1.134 (0.053)
+   coverage, t on 15 df:  model centre 0.9530 (0.0071) [0.9367, 0.9653] | design centre 0.9560 (0.0074) [0.9387, 0.9686]
+   coverage, normal:      model centre 0.9310 (0.0091) [0.9106, 0.9470] | design centre 0.9420 (0.0082) [0.9234, 0.9563]
+   effective replicates and intraclass correlation (t, model centre): 889, 0.041
+   distance from the oracle / se: mean +0.1528 (0.0065), root mean square 0.267, 90th percentile of |.| 0.438
+   (design centre - model centre) / se: mean -0.006, sd 0.200
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00211 (0.00099)  sd 0.02831  mean variance estimate / MSE 0.962 (0.044)
+   design centre: bias +0.00232 (0.00091)  sd of (estimate - centre) 0.02764  mean variance estimate / MSE 1.008 (0.047)
+   coverage, t on 15 df:  model centre 0.9390 (0.0080) [0.9209, 0.9532] | design centre 0.9450 (0.0071) [0.9289, 0.9576]
+   coverage, normal:      model centre 0.9180 (0.0087) [0.8989, 0.9337] | design centre 0.9240 (0.0084) [0.9054, 0.9392]
+   effective replicates and intraclass correlation (t, model centre): 890, 0.041
+   distance from the oracle / se: mean +0.0804 (0.0065), root mean square 0.226, 90th percentile of |.| 0.369
+   TMLE - AIPW on the same fits / se: mean -0.0922, largest |.| 1.315 | fluctuation: mean 0.5170, largest 0.5703
+   (design centre - model centre) / se: mean -0.008, sd 0.239
+
+-- baseline, scenario E, 60 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00172 (0.00085)  sd 0.02102  mean variance estimate / MSE 1.012 (0.045)
+   design centre: bias +0.00096 (0.00065)  sd of (estimate - centre) 0.01923  mean variance estimate / MSE 1.214 (0.053)
+   coverage, t on 30 df:  model centre 0.9490 (0.0067) [0.9339, 0.9608] | design centre 0.9660 (0.0056) [0.9529, 0.9756]
+   coverage, normal:      model centre 0.9380 (0.0074) [0.9215, 0.9512] | design centre 0.9610 (0.0059) [0.9473, 0.9712]
+   effective replicates and intraclass correlation (t, model centre): 1081, -0.025
+   (design centre - model centre) / se: mean +0.035, sd 0.418
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00177 (0.00086)  sd 0.02148  mean variance estimate / MSE 0.997 (0.045)
+   design centre: bias +0.00101 (0.00067)  sd of (estimate - centre) 0.01978  mean variance estimate / MSE 1.181 (0.054)
+   coverage, t on 30 df:  model centre 0.9460 (0.0070) [0.9303, 0.9583] | design centre 0.9610 (0.0061) [0.9469, 0.9715]
+   coverage, normal:      model centre 0.9420 (0.0074) [0.9254, 0.9551] | design centre 0.9520 (0.0069) [0.9363, 0.9640]
+   effective replicates and intraclass correlation (t, model centre): 1053, -0.017
+   distance from the oracle / se: mean +0.0014 (0.0060), root mean square 0.188, 90th percentile of |.| 0.307
+   (design centre - model centre) / se: mean +0.035, sd 0.413
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00176 (0.00086)  sd 0.02142  mean variance estimate / MSE 1.001 (0.045)
+   design centre: bias +0.00100 (0.00067)  sd of (estimate - centre) 0.01971  mean variance estimate / MSE 1.187 (0.054)
+   coverage, t on 30 df:  model centre 0.9470 (0.0069) [0.9314, 0.9592] | design centre 0.9610 (0.0061) [0.9469, 0.9715]
+   coverage, normal:      model centre 0.9420 (0.0074) [0.9254, 0.9551] | design centre 0.9530 (0.0067) [0.9378, 0.9646]
+   effective replicates and intraclass correlation (t, model centre): 1047, -0.015
+   distance from the oracle / se: mean +0.0010 (0.0058), root mean square 0.182, 90th percentile of |.| 0.293
+   TMLE - AIPW on the same fits / se: mean -0.0005, largest |.| 0.089 | fluctuation: mean 0.0050, largest 0.0198
+   (design centre - model centre) / se: mean +0.035, sd 0.413
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00177 (0.00085)  sd 0.02137  mean variance estimate / MSE 0.997 (0.045)
+   design centre: bias +0.00101 (0.00066)  sd of (estimate - centre) 0.01963  mean variance estimate / MSE 1.186 (0.053)
+   coverage, t on 30 df:  model centre 0.9490 (0.0068) [0.9335, 0.9610] | design centre 0.9640 (0.0057) [0.9507, 0.9738]
+   coverage, normal:      model centre 0.9420 (0.0073) [0.9257, 0.9549] | design centre 0.9550 (0.0064) [0.9404, 0.9662]
+   effective replicates and intraclass correlation (t, model centre): 1035, -0.011
+   distance from the oracle / se: mean +0.0015 (0.0051), root mean square 0.156, 90th percentile of |.| 0.257
+   (design centre - model centre) / se: mean +0.035, sd 0.415
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00177 (0.00085)  sd 0.02126  mean variance estimate / MSE 1.006 (0.045)
+   design centre: bias +0.00100 (0.00066)  sd of (estimate - centre) 0.01951  mean variance estimate / MSE 1.199 (0.054)
+   coverage, t on 30 df:  model centre 0.9500 (0.0068) [0.9346, 0.9619] | design centre 0.9640 (0.0057) [0.9507, 0.9738]
+   coverage, normal:      model centre 0.9400 (0.0073) [0.9236, 0.9531] | design centre 0.9560 (0.0064) [0.9414, 0.9671]
+   effective replicates and intraclass correlation (t, model centre): 1028, -0.009
+   distance from the oracle / se: mean +0.0015 (0.0049), root mean square 0.152, 90th percentile of |.| 0.249
+   TMLE - AIPW on the same fits / se: mean -0.0001, largest |.| 0.104 | fluctuation: mean 0.0114, largest 0.0395
+   (design centre - model centre) / se: mean +0.035, sd 0.415
+6 TMLE, rule (W), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00173 (0.00085)  sd 0.02113  mean variance estimate / MSE 1.018 (0.046)
+   design centre: bias +0.00096 (0.00065)  sd of (estimate - centre) 0.01935  mean variance estimate / MSE 1.219 (0.055)
+   coverage, t on 30 df:  model centre 0.9500 (0.0066) [0.9350, 0.9617] | design centre 0.9640 (0.0057) [0.9507, 0.9738]
+   coverage, normal:      model centre 0.9390 (0.0075) [0.9222, 0.9524] | design centre 0.9560 (0.0062) [0.9419, 0.9668]
+   effective replicates and intraclass correlation (t, model centre): 1075, -0.023
+   distance from the oracle / se: mean +0.0007 (0.0028), root mean square 0.093, 90th percentile of |.| 0.143
+   TMLE - AIPW on the same fits / se: mean -0.0001, largest |.| 0.047 | fluctuation: mean 0.0035, largest 0.0129
+   (design centre - model centre) / se: mean +0.035, sd 0.415
+
+-- baseline, scenario E, 30 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00153 (0.00110)  sd 0.02906  mean variance estimate / MSE 1.045 (0.052)
+   design centre: bias +0.00117 (0.00079)  sd of (estimate - centre) 0.02647  mean variance estimate / MSE 1.261 (0.056)
+   coverage, t on 15 df:  model centre 0.9610 (0.0067) [0.9452, 0.9724] | design centre 0.9730 (0.0051) [0.9607, 0.9815]
+   coverage, normal:      model centre 0.9390 (0.0080) [0.9209, 0.9532] | design centre 0.9590 (0.0065) [0.9439, 0.9702]
+   effective replicates and intraclass correlation (t, model centre): 831, 0.068
+   (design centre - model centre) / se: mean +0.011, sd 0.444
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00214 (0.00116)  sd 0.03058  mean variance estimate / MSE 1.004 (0.049)
+   design centre: bias +0.00179 (0.00085)  sd of (estimate - centre) 0.02791  mean variance estimate / MSE 1.206 (0.055)
+   coverage, t on 15 df:  model centre 0.9540 (0.0072) [0.9374, 0.9664] | design centre 0.9680 (0.0058) [0.9541, 0.9778]
+   coverage, normal:      model centre 0.9370 (0.0086) [0.9176, 0.9521] | design centre 0.9560 (0.0067) [0.9406, 0.9675]
+   effective replicates and intraclass correlation (t, model centre): 848, 0.060
+   distance from the oracle / se: mean +0.0179 (0.0089), root mean square 0.276, 90th percentile of |.| 0.432
+   (design centre - model centre) / se: mean +0.009, sd 0.432
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00200 (0.00115)  sd 0.03023  mean variance estimate / MSE 1.019 (0.050)
+   design centre: bias +0.00164 (0.00084)  sd of (estimate - centre) 0.02755  mean variance estimate / MSE 1.227 (0.056)
+   coverage, t on 15 df:  model centre 0.9540 (0.0072) [0.9374, 0.9664] | design centre 0.9700 (0.0055) [0.9568, 0.9792]
+   coverage, normal:      model centre 0.9380 (0.0084) [0.9189, 0.9528] | design centre 0.9570 (0.0066) [0.9417, 0.9684]
+   effective replicates and intraclass correlation (t, model centre): 848, 0.060
+   distance from the oracle / se: mean +0.0142 (0.0083), root mean square 0.256, 90th percentile of |.| 0.408
+   TMLE - AIPW on the same fits / se: mean -0.0044, largest |.| 0.357 | fluctuation: mean 0.0087, largest 0.0454
+   (design centre - model centre) / se: mean +0.010, sd 0.433
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00182 (0.00115)  sd 0.03022  mean variance estimate / MSE 1.006 (0.050)
+   design centre: bias +0.00147 (0.00084)  sd of (estimate - centre) 0.02756  mean variance estimate / MSE 1.211 (0.055)
+   coverage, t on 15 df:  model centre 0.9520 (0.0076) [0.9345, 0.9650] | design centre 0.9670 (0.0057) [0.9535, 0.9767]
+   coverage, normal:      model centre 0.9350 (0.0086) [0.9155, 0.9502] | design centre 0.9560 (0.0068) [0.9402, 0.9677]
+   effective replicates and intraclass correlation (t, model centre): 802, 0.083
+   distance from the oracle / se: mean +0.0079 (0.0080), root mean square 0.242, 90th percentile of |.| 0.391
+   (design centre - model centre) / se: mean +0.010, sd 0.436
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00176 (0.00113)  sd 0.02977  mean variance estimate / MSE 1.029 (0.051)
+   design centre: bias +0.00141 (0.00082)  sd of (estimate - centre) 0.02708  mean variance estimate / MSE 1.245 (0.056)
+   coverage, t on 15 df:  model centre 0.9560 (0.0072) [0.9391, 0.9684] | design centre 0.9690 (0.0056) [0.9557, 0.9784]
+   coverage, normal:      model centre 0.9350 (0.0086) [0.9155, 0.9502] | design centre 0.9560 (0.0068) [0.9402, 0.9677]
+   effective replicates and intraclass correlation (t, model centre): 802, 0.082
+   distance from the oracle / se: mean +0.0069 (0.0075), root mean square 0.228, 90th percentile of |.| 0.377
+   TMLE - AIPW on the same fits / se: mean -0.0014, largest |.| 0.238 | fluctuation: mean 0.0174, largest 0.0669
+   (design centre - model centre) / se: mean +0.010, sd 0.437
+
+-- baseline, scenario E4, 60 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00152 (0.00091)  sd 0.02170  mean variance estimate / MSE 0.951 (0.045)
+   design centre: bias +0.00090 (0.00065)  sd of (estimate - centre) 0.01918  mean variance estimate / MSE 1.221 (0.054)
+   coverage, t on 30 df:  model centre 0.9430 (0.0071) [0.9271, 0.9556] | design centre 0.9640 (0.0057) [0.9507, 0.9738]
+   coverage, normal:      model centre 0.9350 (0.0076) [0.9180, 0.9487] | design centre 0.9620 (0.0059) [0.9484, 0.9721]
+   effective replicates and intraclass correlation (t, model centre): 1071, -0.022
+   (design centre - model centre) / se: mean +0.027, sd 0.496
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00159 (0.00092)  sd 0.02215  mean variance estimate / MSE 0.939 (0.044)
+   design centre: bias +0.00097 (0.00067)  sd of (estimate - centre) 0.01974  mean variance estimate / MSE 1.186 (0.054)
+   coverage, t on 30 df:  model centre 0.9440 (0.0072) [0.9278, 0.9567] | design centre 0.9600 (0.0061) [0.9458, 0.9706]
+   coverage, normal:      model centre 0.9360 (0.0077) [0.9187, 0.9498] | design centre 0.9530 (0.0067) [0.9378, 0.9646]
+   effective replicates and intraclass correlation (t, model centre): 1023, -0.008
+   distance from the oracle / se: mean +0.0021 (0.0060), root mean square 0.188, 90th percentile of |.| 0.307
+   (design centre - model centre) / se: mean +0.028, sd 0.491
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00157 (0.00092)  sd 0.02209  mean variance estimate / MSE 0.943 (0.044)
+   design centre: bias +0.00096 (0.00067)  sd of (estimate - centre) 0.01967  mean variance estimate / MSE 1.192 (0.054)
+   coverage, t on 30 df:  model centre 0.9430 (0.0074) [0.9264, 0.9560] | design centre 0.9620 (0.0060) [0.9480, 0.9723]
+   coverage, normal:      model centre 0.9360 (0.0077) [0.9187, 0.9498] | design centre 0.9530 (0.0067) [0.9378, 0.9646]
+   effective replicates and intraclass correlation (t, model centre): 991, 0.003
+   distance from the oracle / se: mean +0.0017 (0.0058), root mean square 0.181, 90th percentile of |.| 0.287
+   TMLE - AIPW on the same fits / se: mean -0.0005, largest |.| 0.085 | fluctuation: mean 0.0050, largest 0.0193
+   (design centre - model centre) / se: mean +0.028, sd 0.492
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00157 (0.00092)  sd 0.02205  mean variance estimate / MSE 0.939 (0.044)
+   design centre: bias +0.00095 (0.00066)  sd of (estimate - centre) 0.01960  mean variance estimate / MSE 1.191 (0.053)
+   coverage, t on 30 df:  model centre 0.9420 (0.0073) [0.9257, 0.9549] | design centre 0.9650 (0.0057) [0.9518, 0.9747]
+   coverage, normal:      model centre 0.9380 (0.0074) [0.9215, 0.9512] | design centre 0.9560 (0.0064) [0.9414, 0.9671]
+   effective replicates and intraclass correlation (t, model centre): 1036, -0.011
+   distance from the oracle / se: mean +0.0014 (0.0051), root mean square 0.156, 90th percentile of |.| 0.258
+   (design centre - model centre) / se: mean +0.028, sd 0.494
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00156 (0.00092)  sd 0.02194  mean variance estimate / MSE 0.946 (0.045)
+   design centre: bias +0.00094 (0.00065)  sd of (estimate - centre) 0.01947  mean variance estimate / MSE 1.204 (0.054)
+   coverage, t on 30 df:  model centre 0.9440 (0.0070) [0.9282, 0.9565] | design centre 0.9660 (0.0056) [0.9529, 0.9756]
+   coverage, normal:      model centre 0.9380 (0.0074) [0.9215, 0.9512] | design centre 0.9550 (0.0064) [0.9404, 0.9662]
+   effective replicates and intraclass correlation (t, model centre): 1065, -0.020
+   distance from the oracle / se: mean +0.0015 (0.0049), root mean square 0.152, 90th percentile of |.| 0.251
+   TMLE - AIPW on the same fits / se: mean +0.0000, largest |.| 0.110 | fluctuation: mean 0.0114, largest 0.0395
+   (design centre - model centre) / se: mean +0.028, sd 0.494
+
+-- baseline, scenario E4, 30 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00165 (0.00119)  sd 0.02994  mean variance estimate / MSE 0.984 (0.049)
+   design centre: bias +0.00125 (0.00079)  sd of (estimate - centre) 0.02651  mean variance estimate / MSE 1.256 (0.056)
+   coverage, t on 15 df:  model centre 0.9460 (0.0074) [0.9292, 0.9590] | design centre 0.9700 (0.0055) [0.9568, 0.9792]
+   coverage, normal:      model centre 0.9250 (0.0089) [0.9053, 0.9409] | design centre 0.9640 (0.0059) [0.9502, 0.9741]
+   effective replicates and intraclass correlation (t, model centre): 936, 0.023
+   (design centre - model centre) / se: mean +0.012, sd 0.513
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00225 (0.00125)  sd 0.03144  mean variance estimate / MSE 0.948 (0.047)
+   design centre: bias +0.00185 (0.00085)  sd of (estimate - centre) 0.02794  mean variance estimate / MSE 1.202 (0.055)
+   coverage, t on 15 df:  model centre 0.9440 (0.0077) [0.9265, 0.9575] | design centre 0.9680 (0.0057) [0.9546, 0.9775]
+   coverage, normal:      model centre 0.9320 (0.0085) [0.9130, 0.9471] | design centre 0.9560 (0.0067) [0.9406, 0.9675]
+   effective replicates and intraclass correlation (t, model centre): 886, 0.043
+   distance from the oracle / se: mean +0.0169 (0.0090), root mean square 0.277, 90th percentile of |.| 0.443
+   (design centre - model centre) / se: mean +0.012, sd 0.499
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00211 (0.00124)  sd 0.03110  mean variance estimate / MSE 0.962 (0.048)
+   design centre: bias +0.00171 (0.00084)  sd of (estimate - centre) 0.02759  mean variance estimate / MSE 1.223 (0.056)
+   coverage, t on 15 df:  model centre 0.9450 (0.0077) [0.9275, 0.9585] | design centre 0.9690 (0.0056) [0.9557, 0.9784]
+   coverage, normal:      model centre 0.9310 (0.0085) [0.9120, 0.9461] | design centre 0.9590 (0.0064) [0.9443, 0.9700]
+   effective replicates and intraclass correlation (t, model centre): 879, 0.046
+   distance from the oracle / se: mean +0.0133 (0.0083), root mean square 0.257, 90th percentile of |.| 0.406
+   TMLE - AIPW on the same fits / se: mean -0.0043, largest |.| 0.349 | fluctuation: mean 0.0088, largest 0.0450
+   (design centre - model centre) / se: mean +0.012, sd 0.500
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00193 (0.00124)  sd 0.03112  mean variance estimate / MSE 0.948 (0.047)
+   design centre: bias +0.00153 (0.00084)  sd of (estimate - centre) 0.02762  mean variance estimate / MSE 1.205 (0.055)
+   coverage, t on 15 df:  model centre 0.9430 (0.0079) [0.9251, 0.9568] | design centre 0.9660 (0.0060) [0.9519, 0.9761]
+   coverage, normal:      model centre 0.9210 (0.0091) [0.9009, 0.9373] | design centre 0.9560 (0.0067) [0.9406, 0.9675]
+   effective replicates and intraclass correlation (t, model centre): 863, 0.053
+   distance from the oracle / se: mean +0.0070 (0.0081), root mean square 0.243, 90th percentile of |.| 0.396
+   (design centre - model centre) / se: mean +0.013, sd 0.503
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00187 (0.00122)  sd 0.03068  mean variance estimate / MSE 0.969 (0.048)
+   design centre: bias +0.00147 (0.00082)  sd of (estimate - centre) 0.02713  mean variance estimate / MSE 1.240 (0.056)
+   coverage, t on 15 df:  model centre 0.9460 (0.0078) [0.9282, 0.9596] | design centre 0.9680 (0.0057) [0.9546, 0.9775]
+   coverage, normal:      model centre 0.9230 (0.0090) [0.9029, 0.9392] | design centre 0.9550 (0.0067) [0.9396, 0.9666]
+   effective replicates and intraclass correlation (t, model centre): 843, 0.062
+   distance from the oracle / se: mean +0.0060 (0.0075), root mean square 0.229, 90th percentile of |.| 0.381
+   TMLE - AIPW on the same fits / se: mean -0.0015, largest |.| 0.238 | fluctuation: mean 0.0174, largest 0.0647
+   (design centre - model centre) / se: mean +0.013, sd 0.504
+
+-- baseline, scenario E4w, 60 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00152 (0.00091)  sd 0.02170  mean variance estimate / MSE 1.024 (0.048)
+   design centre: bias +0.00090 (0.00065)  sd of (estimate - centre) 0.01918  mean variance estimate / MSE 1.314 (0.058)
+   coverage, t on 30 df:  model centre 0.9510 (0.0068) [0.9357, 0.9628] | design centre 0.9700 (0.0053) [0.9573, 0.9790]
+   coverage, normal:      model centre 0.9440 (0.0072) [0.9278, 0.9567] | design centre 0.9660 (0.0056) [0.9529, 0.9756]
+   effective replicates and intraclass correlation (t, model centre): 1022, -0.007
+   (design centre - model centre) / se: mean +0.027, sd 0.481
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00159 (0.00093)  sd 0.02222  mean variance estimate / MSE 1.005 (0.047)
+   design centre: bias +0.00097 (0.00067)  sd of (estimate - centre) 0.01975  mean variance estimate / MSE 1.275 (0.057)
+   coverage, t on 30 df:  model centre 0.9470 (0.0073) [0.9303, 0.9599] | design centre 0.9710 (0.0055) [0.9580, 0.9801]
+   coverage, normal:      model centre 0.9420 (0.0077) [0.9247, 0.9555] | design centre 0.9650 (0.0059) [0.9513, 0.9750]
+   effective replicates and intraclass correlation (t, model centre): 930, 0.025
+   distance from the oracle / se: mean +0.0021 (0.0057), root mean square 0.186, 90th percentile of |.| 0.298
+   (design centre - model centre) / se: mean +0.027, sd 0.477
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00158 (0.00093)  sd 0.02215  mean variance estimate / MSE 1.009 (0.047)
+   design centre: bias +0.00096 (0.00067)  sd of (estimate - centre) 0.01968  mean variance estimate / MSE 1.282 (0.057)
+   coverage, t on 30 df:  model centre 0.9480 (0.0073) [0.9314, 0.9608] | design centre 0.9710 (0.0055) [0.9580, 0.9801]
+   coverage, normal:      model centre 0.9420 (0.0077) [0.9247, 0.9555] | design centre 0.9620 (0.0060) [0.9480, 0.9723]
+   effective replicates and intraclass correlation (t, model centre): 923, 0.028
+   distance from the oracle / se: mean +0.0018 (0.0055), root mean square 0.180, 90th percentile of |.| 0.287
+   TMLE - AIPW on the same fits / se: mean -0.0005, largest |.| 0.090 | fluctuation: mean 0.0051, largest 0.0226
+   (design centre - model centre) / se: mean +0.027, sd 0.477
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00157 (0.00092)  sd 0.02208  mean variance estimate / MSE 1.008 (0.047)
+   design centre: bias +0.00096 (0.00066)  sd of (estimate - centre) 0.01959  mean variance estimate / MSE 1.284 (0.057)
+   coverage, t on 30 df:  model centre 0.9480 (0.0070) [0.9321, 0.9604] | design centre 0.9710 (0.0053) [0.9585, 0.9798]
+   coverage, normal:      model centre 0.9410 (0.0074) [0.9243, 0.9542] | design centre 0.9640 (0.0057) [0.9507, 0.9738]
+   effective replicates and intraclass correlation (t, model centre): 998, 0.001
+   distance from the oracle / se: mean +0.0021 (0.0049), root mean square 0.158, 90th percentile of |.| 0.252
+   (design centre - model centre) / se: mean +0.027, sd 0.479
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00157 (0.00092)  sd 0.02196  mean variance estimate / MSE 1.015 (0.048)
+   design centre: bias +0.00095 (0.00065)  sd of (estimate - centre) 0.01946  mean variance estimate / MSE 1.297 (0.058)
+   coverage, t on 30 df:  model centre 0.9500 (0.0066) [0.9350, 0.9617] | design centre 0.9730 (0.0051) [0.9607, 0.9815]
+   coverage, normal:      model centre 0.9390 (0.0078) [0.9215, 0.9528] | design centre 0.9630 (0.0060) [0.9491, 0.9732]
+   effective replicates and intraclass correlation (t, model centre): 1075, -0.023
+   distance from the oracle / se: mean +0.0022 (0.0048), root mean square 0.154, 90th percentile of |.| 0.248
+   TMLE - AIPW on the same fits / se: mean -0.0000, largest |.| 0.093 | fluctuation: mean 0.0115, largest 0.0384
+   (design centre - model centre) / se: mean +0.027, sd 0.479
+
+-- baseline, scenario E4w, 30 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00165 (0.00119)  sd 0.02994  mean variance estimate / MSE 1.061 (0.054)
+   design centre: bias +0.00125 (0.00079)  sd of (estimate - centre) 0.02651  mean variance estimate / MSE 1.354 (0.061)
+   coverage, t on 15 df:  model centre 0.9510 (0.0073) [0.9342, 0.9637] | design centre 0.9750 (0.0050) [0.9630, 0.9832]
+   coverage, normal:      model centre 0.9280 (0.0086) [0.9089, 0.9433] | design centre 0.9700 (0.0055) [0.9568, 0.9792]
+   effective replicates and intraclass correlation (t, model centre): 869, 0.050
+   (design centre - model centre) / se: mean +0.013, sd 0.492
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00235 (0.00125)  sd 0.03162  mean variance estimate / MSE 1.007 (0.051)
+   design centre: bias +0.00196 (0.00085)  sd of (estimate - centre) 0.02819  mean variance estimate / MSE 1.268 (0.059)
+   coverage, t on 15 df:  model centre 0.9460 (0.0074) [0.9292, 0.9590] | design centre 0.9730 (0.0051) [0.9607, 0.9815]
+   coverage, normal:      model centre 0.9260 (0.0090) [0.9060, 0.9420] | design centre 0.9640 (0.0062) [0.9493, 0.9746]
+   effective replicates and intraclass correlation (t, model centre): 936, 0.023
+   distance from the oracle / se: mean +0.0216 (0.0083), root mean square 0.270, 90th percentile of |.| 0.451
+   (design centre - model centre) / se: mean +0.013, sd 0.479
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00220 (0.00124)  sd 0.03130  mean variance estimate / MSE 1.021 (0.051)
+   design centre: bias +0.00181 (0.00084)  sd of (estimate - centre) 0.02786  mean variance estimate / MSE 1.289 (0.059)
+   coverage, t on 15 df:  model centre 0.9460 (0.0074) [0.9292, 0.9590] | design centre 0.9720 (0.0052) [0.9596, 0.9807]
+   coverage, normal:      model centre 0.9320 (0.0085) [0.9130, 0.9471] | design centre 0.9640 (0.0062) [0.9493, 0.9746]
+   effective replicates and intraclass correlation (t, model centre): 936, 0.023
+   distance from the oracle / se: mean +0.0174 (0.0077), root mean square 0.250, 90th percentile of |.| 0.421
+   TMLE - AIPW on the same fits / se: mean -0.0048, largest |.| 0.402 | fluctuation: mean 0.0089, largest 0.0451
+   (design centre - model centre) / se: mean +0.014, sd 0.480
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00203 (0.00124)  sd 0.03130  mean variance estimate / MSE 1.007 (0.051)
+   design centre: bias +0.00163 (0.00084)  sd of (estimate - centre) 0.02780  mean variance estimate / MSE 1.278 (0.058)
+   coverage, t on 15 df:  model centre 0.9500 (0.0078) [0.9321, 0.9634] | design centre 0.9710 (0.0055) [0.9580, 0.9801]
+   coverage, normal:      model centre 0.9270 (0.0091) [0.9068, 0.9431] | design centre 0.9630 (0.0061) [0.9486, 0.9735]
+   effective replicates and intraclass correlation (t, model centre): 789, 0.089
+   distance from the oracle / se: mean +0.0109 (0.0075), root mean square 0.236, 90th percentile of |.| 0.376
+   (design centre - model centre) / se: mean +0.014, sd 0.484
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00195 (0.00123)  sd 0.03085  mean variance estimate / MSE 1.030 (0.052)
+   design centre: bias +0.00155 (0.00083)  sd of (estimate - centre) 0.02731  mean variance estimate / MSE 1.315 (0.060)
+   coverage, t on 15 df:  model centre 0.9510 (0.0076) [0.9335, 0.9641] | design centre 0.9740 (0.0052) [0.9613, 0.9826]
+   coverage, normal:      model centre 0.9290 (0.0089) [0.9091, 0.9448] | design centre 0.9630 (0.0061) [0.9486, 0.9735]
+   effective replicates and intraclass correlation (t, model centre): 809, 0.079
+   distance from the oracle / se: mean +0.0092 (0.0070), root mean square 0.223, 90th percentile of |.| 0.358
+   TMLE - AIPW on the same fits / se: mean -0.0024, largest |.| 0.263 | fluctuation: mean 0.0174, largest 0.0639
+   (design centre - model centre) / se: mean +0.014, sd 0.485
+
+-- stress test, scenario stress-A, 60 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00057 (0.00066)  sd 0.01871  mean variance estimate / MSE 1.083 (0.049)
+   design centre: bias +0.00055 (0.00060)  sd of (estimate - centre) 0.01817  mean variance estimate / MSE 1.149 (0.051)
+   coverage, t on 30 df:  model centre 0.9600 (0.0061) [0.9458, 0.9706] | design centre 0.9620 (0.0060) [0.9480, 0.9723]
+   coverage, normal:      model centre 0.9500 (0.0066) [0.9350, 0.9617] | design centre 0.9530 (0.0065) [0.9382, 0.9644]
+   effective replicates and intraclass correlation (t, model centre): 1017, -0.006
+   (design centre - model centre) / se: mean +0.000, sd 0.240
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00796 (0.00065)  sd 0.01872  mean variance estimate / MSE 0.925 (0.042)
+   design centre: bias +0.00794 (0.00059)  sd of (estimate - centre) 0.01819  mean variance estimate / MSE 0.972 (0.043)
+   coverage, t on 30 df:  model centre 0.9430 (0.0072) [0.9268, 0.9558] | design centre 0.9510 (0.0066) [0.9360, 0.9626]
+   coverage, normal:      model centre 0.9270 (0.0079) [0.9097, 0.9412] | design centre 0.9410 (0.0073) [0.9246, 0.9540]
+   effective replicates and intraclass correlation (t, model centre): 1029, -0.010
+   distance from the oracle / se: mean +0.3873 (0.0078), root mean square 0.463, 90th percentile of |.| 0.698
+   (design centre - model centre) / se: mean +0.000, sd 0.239
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00782 (0.00065)  sd 0.01867  mean variance estimate / MSE 0.931 (0.042)
+   design centre: bias +0.00780 (0.00059)  sd of (estimate - centre) 0.01814  mean variance estimate / MSE 0.979 (0.044)
+   coverage, t on 30 df:  model centre 0.9450 (0.0071) [0.9289, 0.9576] | design centre 0.9510 (0.0066) [0.9360, 0.9626]
+   coverage, normal:      model centre 0.9280 (0.0078) [0.9107, 0.9422] | design centre 0.9410 (0.0073) [0.9246, 0.9540]
+   effective replicates and intraclass correlation (t, model centre): 1017, -0.006
+   distance from the oracle / se: mean +0.3804 (0.0077), root mean square 0.454, 90th percentile of |.| 0.682
+   TMLE - AIPW on the same fits / se: mean -0.0075, largest |.| 0.119 | fluctuation: mean 0.0061, largest 0.0198
+   (design centre - model centre) / se: mean +0.000, sd 0.239
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00878 (0.00066)  sd 0.01878  mean variance estimate / MSE 0.879 (0.039)
+   design centre: bias +0.00876 (0.00059)  sd of (estimate - centre) 0.01823  mean variance estimate / MSE 0.924 (0.041)
+   coverage, t on 30 df:  model centre 0.9370 (0.0074) [0.9204, 0.9503] | design centre 0.9530 (0.0065) [0.9382, 0.9644]
+   coverage, normal:      model centre 0.9270 (0.0077) [0.9100, 0.9410] | design centre 0.9400 (0.0072) [0.9239, 0.9528]
+   effective replicates and intraclass correlation (t, model centre): 1067, -0.021
+   distance from the oracle / se: mean +0.4323 (0.0075), root mean square 0.494, 90th percentile of |.| 0.724
+   (design centre - model centre) / se: mean +0.000, sd 0.240
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00880 (0.00066)  sd 0.01875  mean variance estimate / MSE 0.879 (0.039)
+   design centre: bias +0.00878 (0.00059)  sd of (estimate - centre) 0.01820  mean variance estimate / MSE 0.923 (0.041)
+   coverage, t on 30 df:  model centre 0.9370 (0.0074) [0.9204, 0.9503] | design centre 0.9520 (0.0066) [0.9371, 0.9635]
+   coverage, normal:      model centre 0.9260 (0.0078) [0.9089, 0.9401] | design centre 0.9410 (0.0072) [0.9250, 0.9538]
+   effective replicates and intraclass correlation (t, model centre): 1067, -0.021
+   distance from the oracle / se: mean +0.4339 (0.0075), root mean square 0.495, 90th percentile of |.| 0.724
+   TMLE - AIPW on the same fits / se: mean +0.0012, largest |.| 0.138 | fluctuation: mean 0.0172, largest 0.0520
+   (design centre - model centre) / se: mean +0.000, sd 0.240
+
+-- stress test, scenario stress-A, 30 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias +0.00056 (0.00094)  sd 0.02714  mean variance estimate / MSE 1.022 (0.045)
+   design centre: bias +0.00030 (0.00086)  sd of (estimate - centre) 0.02645  mean variance estimate / MSE 1.077 (0.047)
+   coverage, t on 15 df:  model centre 0.9560 (0.0065) [0.9410, 0.9673] | design centre 0.9590 (0.0062) [0.9447, 0.9697]
+   coverage, normal:      model centre 0.9350 (0.0078) [0.9177, 0.9489] | design centre 0.9430 (0.0072) [0.9268, 0.9558]
+   effective replicates and intraclass correlation (t, model centre): 991, 0.003
+   (design centre - model centre) / se: mean +0.011, sd 0.237
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00816 (0.00098)  sd 0.02810  mean variance estimate / MSE 0.914 (0.042)
+   design centre: bias +0.00790 (0.00090)  sd of (estimate - centre) 0.02741  mean variance estimate / MSE 0.962 (0.042)
+   coverage, t on 15 df:  model centre 0.9440 (0.0077) [0.9265, 0.9575] | design centre 0.9460 (0.0072) [0.9296, 0.9588]
+   coverage, normal:      model centre 0.9240 (0.0087) [0.9048, 0.9396] | design centre 0.9230 (0.0083) [0.9046, 0.9381]
+   effective replicates and intraclass correlation (t, model centre): 886, 0.043
+   distance from the oracle / se: mean +0.2859 (0.0104), root mean square 0.430, 90th percentile of |.| 0.702
+   (design centre - model centre) / se: mean +0.012, sd 0.235
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00784 (0.00097)  sd 0.02786  mean variance estimate / MSE 0.928 (0.043)
+   design centre: bias +0.00758 (0.00089)  sd of (estimate - centre) 0.02717  mean variance estimate / MSE 0.977 (0.043)
+   coverage, t on 15 df:  model centre 0.9440 (0.0077) [0.9265, 0.9575] | design centre 0.9490 (0.0071) [0.9328, 0.9615]
+   coverage, normal:      model centre 0.9250 (0.0086) [0.9058, 0.9405] | design centre 0.9240 (0.0084) [0.9054, 0.9392]
+   effective replicates and intraclass correlation (t, model centre): 886, 0.043
+   distance from the oracle / se: mean +0.2757 (0.0099), root mean square 0.413, 90th percentile of |.| 0.677
+   TMLE - AIPW on the same fits / se: mean -0.0118, largest |.| 0.312 | fluctuation: mean 0.0087, largest 0.0329
+   (design centre - model centre) / se: mean +0.012, sd 0.236
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00876 (0.00098)  sd 0.02780  mean variance estimate / MSE 0.903 (0.041)
+   design centre: bias +0.00850 (0.00090)  sd of (estimate - centre) 0.02707  mean variance estimate / MSE 0.952 (0.041)
+   coverage, t on 15 df:  model centre 0.9440 (0.0079) [0.9261, 0.9577] | design centre 0.9450 (0.0076) [0.9278, 0.9583]
+   coverage, normal:      model centre 0.9260 (0.0084) [0.9074, 0.9411] | design centre 0.9310 (0.0081) [0.9129, 0.9456]
+   effective replicates and intraclass correlation (t, model centre): 857, 0.056
+   distance from the oracle / se: mean +0.3122 (0.0090), root mean square 0.423, 90th percentile of |.| 0.672
+   (design centre - model centre) / se: mean +0.012, sd 0.236
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00879 (0.00098)  sd 0.02762  mean variance estimate / MSE 0.907 (0.041)
+   design centre: bias +0.00853 (0.00089)  sd of (estimate - centre) 0.02688  mean variance estimate / MSE 0.958 (0.041)
+   coverage, t on 15 df:  model centre 0.9440 (0.0079) [0.9261, 0.9577] | design centre 0.9440 (0.0076) [0.9268, 0.9574]
+   coverage, normal:      model centre 0.9240 (0.0084) [0.9054, 0.9392] | design centre 0.9300 (0.0082) [0.9119, 0.9446]
+   effective replicates and intraclass correlation (t, model centre): 857, 0.056
+   distance from the oracle / se: mean +0.3144 (0.0089), root mean square 0.423, 90th percentile of |.| 0.677
+   TMLE - AIPW on the same fits / se: mean +0.0012, largest |.| 0.136 | fluctuation: mean 0.0205, largest 0.0714
+   (design centre - model centre) / se: mean +0.012, sd 0.237
+
+-- stress test, scenario stress-B, 60 blocks --
+1 oracle: 1000 replicates, 250 populations
+   model centre:  bias -0.00133 (0.00079)  sd 0.02097  mean variance estimate / MSE 0.997 (0.045)
+   design centre: bias -0.00067 (0.00058)  sd of (estimate - centre) 0.01923  mean variance estimate / MSE 1.188 (0.056)
+   coverage, t on 30 df:  model centre 0.9540 (0.0068) [0.9385, 0.9657] | design centre 0.9620 (0.0060) [0.9480, 0.9723]
+   coverage, normal:      model centre 0.9350 (0.0081) [0.9167, 0.9495] | design centre 0.9540 (0.0073) [0.9370, 0.9666]
+   effective replicates and intraclass correlation (t, model centre): 960, 0.014
+   (design centre - model centre) / se: mean -0.032, sd 0.437
+2 AIPW, rule (S), weighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00653 (0.00080)  sd 0.02151  mean variance estimate / MSE 0.883 (0.041)
+   design centre: bias +0.00719 (0.00059)  sd of (estimate - centre) 0.01982  mean variance estimate / MSE 1.004 (0.046)
+   coverage, t on 30 df:  model centre 0.9360 (0.0079) [0.9184, 0.9500] | design centre 0.9470 (0.0069) [0.9314, 0.9592]
+   coverage, normal:      model centre 0.9250 (0.0083) [0.9067, 0.9400] | design centre 0.9370 (0.0076) [0.9201, 0.9505]
+   effective replicates and intraclass correlation (t, model centre): 968, 0.011
+   distance from the oracle / se: mean +0.3819 (0.0088), root mean square 0.471, 90th percentile of |.| 0.716
+   (design centre - model centre) / se: mean -0.031, sd 0.432
+3 TMLE, rule (S), weighted fits (the application's): 1000 replicates, 250 populations
+   model centre:  bias +0.00635 (0.00079)  sd 0.02143  mean variance estimate / MSE 0.890 (0.041)
+   design centre: bias +0.00701 (0.00059)  sd of (estimate - centre) 0.01972  mean variance estimate / MSE 1.015 (0.047)
+   coverage, t on 30 df:  model centre 0.9360 (0.0079) [0.9184, 0.9500] | design centre 0.9490 (0.0068) [0.9335, 0.9610]
+   coverage, normal:      model centre 0.9260 (0.0083) [0.9077, 0.9409] | design centre 0.9370 (0.0076) [0.9201, 0.9505]
+   effective replicates and intraclass correlation (t, model centre): 968, 0.011
+   distance from the oracle / se: mean +0.3744 (0.0085), root mean square 0.460, 90th percentile of |.| 0.711
+   TMLE - AIPW on the same fits / se: mean -0.0086, largest |.| 0.201 | fluctuation: mean 0.0069, largest 0.0311
+   (design centre - model centre) / se: mean -0.031, sd 0.433
+4 AIPW, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00715 (0.00080)  sd 0.02144  mean variance estimate / MSE 0.867 (0.041)
+   design centre: bias +0.00780 (0.00060)  sd of (estimate - centre) 0.01975  mean variance estimate / MSE 0.981 (0.045)
+   coverage, t on 30 df:  model centre 0.9280 (0.0086) [0.9089, 0.9433] | design centre 0.9490 (0.0068) [0.9335, 0.9610]
+   coverage, normal:      model centre 0.9210 (0.0090) [0.9012, 0.9371] | design centre 0.9410 (0.0077) [0.9236, 0.9546]
+   effective replicates and intraclass correlation (t, model centre): 908, 0.034
+   distance from the oracle / se: mean +0.4146 (0.0081), root mean square 0.487, 90th percentile of |.| 0.733
+   (design centre - model centre) / se: mean -0.030, sd 0.434
+5 TMLE, rule (S), unweighted fits: 1000 replicates, 250 populations
+   model centre:  bias +0.00716 (0.00079)  sd 0.02139  mean variance estimate / MSE 0.866 (0.041)
+   design centre: bias +0.00781 (0.00059)  sd of (estimate - centre) 0.01970  mean variance estimate / MSE 0.981 (0.045)
+   coverage, t on 30 df:  model centre 0.9290 (0.0084) [0.9102, 0.9441] | design centre 0.9480 (0.0070) [0.9321, 0.9604]
+   coverage, normal:      model centre 0.9200 (0.0090) [0.9001, 0.9362] | design centre 0.9400 (0.0077) [0.9226, 0.9537]
+   effective replicates and intraclass correlation (t, model centre): 927, 0.026
+   distance from the oracle / se: mean +0.4162 (0.0080), root mean square 0.488, 90th percentile of |.| 0.737
+   TMLE - AIPW on the same fits / se: mean +0.0007, largest |.| 0.154 | fluctuation: mean 0.0178, largest 0.0522
+   (design centre - model centre) / se: mean -0.030, sd 0.435
+
+-- Errors of the fits against the true pooled regressions, at 30 and 60 blocks side by side --
+weighted root mean square distance over the held-out persons, the larger of the folds; products against the estimator's standard error;
+means with their standard errors from population means
+baseline, B, estimator 3 fits:
+   30 blocks: outcome 0.0760 (0.0004) propensity 0.0380 (0.0002) product in a fold / se 0.0895 (0.0008) across folds / se 0.0981 (0.0009)
+   60 blocks: outcome 0.0540 (0.0002) propensity 0.0269 (0.0001) product in a fold / se 0.0621 (0.0004) across folds / se 0.0684 (0.0004)
+baseline, E, estimator 3 fits:
+   30 blocks: outcome 0.0753 (0.0006) propensity 0.0375 (0.0003) product in a fold / se 0.0891 (0.0011) across folds / se 0.0973 (0.0012)
+   60 blocks: outcome 0.0530 (0.0004) propensity 0.0267 (0.0002) product in a fold / se 0.0616 (0.0007) across folds / se 0.0675 (0.0008)
+baseline, A, estimator 3 fits:
+   30 blocks: outcome 0.0710 (0.0004) propensity 0.0370 (0.0002) product in a fold / se 0.0877 (0.0008) across folds / se 0.0963 (0.0009)
+   60 blocks: outcome 0.0505 (0.0002) propensity 0.0262 (0.0001) product in a fold / se 0.0608 (0.0003) across folds / se 0.0670 (0.0004)
+baseline, C, estimator 3 fits:
+   30 blocks: outcome 0.0619 (0.0005) propensity 0.0382 (0.0003) product in a fold / se 0.0793 (0.0010) across folds / se 0.0866 (0.0011)
+   60 blocks: outcome 0.0440 (0.0004) propensity 0.0274 (0.0002) product in a fold / se 0.0554 (0.0007) across folds / se 0.0613 (0.0008)
+baseline, E4, estimator 3 fits:
+   30 blocks: outcome 0.0756 (0.0006) propensity 0.0375 (0.0003) product in a fold / se 0.0895 (0.0011) across folds / se 0.0978 (0.0013)
+   60 blocks: outcome 0.0532 (0.0004) propensity 0.0267 (0.0002) product in a fold / se 0.0617 (0.0007) across folds / se 0.0676 (0.0008)
+baseline, E4w, estimator 3 fits:
+   30 blocks: outcome 0.0760 (0.0006) propensity 0.0377 (0.0003) product in a fold / se 0.0868 (0.0011) across folds / se 0.0954 (0.0013)
+   60 blocks: outcome 0.0535 (0.0004) propensity 0.0269 (0.0002) product in a fold / se 0.0602 (0.0007) across folds / se 0.0661 (0.0008)
+stress test, stress-A, estimator 3 fits:
+   30 blocks: outcome 0.0966 (0.0004) propensity 0.0591 (0.0002) product in a fold / se 0.2067 (0.0017) across folds / se 0.2161 (0.0018)
+   60 blocks: outcome 0.0807 (0.0003) propensity 0.0516 (0.0001) product in a fold / se 0.2125 (0.0012) across folds / se 0.2184 (0.0012)
+stress test, stress-B, estimator 3 fits:
+   30 blocks: not run
+   60 blocks: outcome 0.0839 (0.0004) propensity 0.0521 (0.0001) product in a fold / se 0.2065 (0.0014) across folds / se 0.2129 (0.0014)
+baseline, B, estimator 5 fits:
+   30 blocks: outcome 0.0641 (0.0004) propensity 0.0315 (0.0002) product in a fold / se 0.0629 (0.0006) across folds / se 0.0696 (0.0007)
+   60 blocks: outcome 0.0450 (0.0002) propensity 0.0225 (0.0001) product in a fold / se 0.0433 (0.0003) across folds / se 0.0481 (0.0003)
+baseline, E, estimator 5 fits:
+   30 blocks: outcome 0.0639 (0.0006) propensity 0.0314 (0.0003) product in a fold / se 0.0631 (0.0009) across folds / se 0.0699 (0.0010)
+   60 blocks: outcome 0.0444 (0.0004) propensity 0.0223 (0.0002) product in a fold / se 0.0427 (0.0006) across folds / se 0.0474 (0.0006)
+baseline, A, estimator 5 fits:
+   30 blocks: outcome 0.0583 (0.0003) propensity 0.0306 (0.0002) product in a fold / se 0.0594 (0.0006) across folds / se 0.0660 (0.0006)
+   60 blocks: outcome 0.0408 (0.0002) propensity 0.0216 (0.0001) product in a fold / se 0.0405 (0.0002) across folds / se 0.0450 (0.0003)
+baseline, C, estimator 5 fits:
+   30 blocks: outcome 0.2477 (0.0008) propensity 0.0317 (0.0003) product in a fold / se 0.2822 (0.0036) across folds / se 0.2974 (0.0037)
+   60 blocks: outcome 0.2405 (0.0006) propensity 0.0230 (0.0002) product in a fold / se 0.2792 (0.0029) across folds / se 0.2904 (0.0030)
+baseline, E4, estimator 5 fits:
+   30 blocks: outcome 0.0642 (0.0006) propensity 0.0314 (0.0003) product in a fold / se 0.0634 (0.0009) across folds / se 0.0703 (0.0010)
+   60 blocks: outcome 0.0445 (0.0004) propensity 0.0223 (0.0002) product in a fold / se 0.0430 (0.0006) across folds / se 0.0476 (0.0007)
+baseline, E4w, estimator 5 fits:
+   30 blocks: outcome 0.0644 (0.0006) propensity 0.0316 (0.0003) product in a fold / se 0.0618 (0.0009) across folds / se 0.0684 (0.0010)
+   60 blocks: outcome 0.0452 (0.0004) propensity 0.0223 (0.0002) product in a fold / se 0.0422 (0.0006) across folds / se 0.0468 (0.0007)
+stress test, stress-A, estimator 5 fits:
+   30 blocks: outcome 0.0919 (0.0004) propensity 0.0599 (0.0002) product in a fold / se 0.2027 (0.0016) across folds / se 0.2106 (0.0017)
+   60 blocks: outcome 0.0808 (0.0002) propensity 0.0554 (0.0001) product in a fold / se 0.2296 (0.0012) across folds / se 0.2360 (0.0013)
+stress test, stress-B, estimator 5 fits:
+   30 blocks: not run
+   60 blocks: outcome 0.0839 (0.0003) propensity 0.0555 (0.0001) product in a fold / se 0.2218 (0.0015) across folds / se 0.2279 (0.0015)
+baseline, B, estimator 6 fits:
+   30 blocks: not run
+   60 blocks: outcome 0.0444 (0.0003) propensity 0.0220 (0.0002) product in a fold / se 0.0408 (0.0005) across folds / se 0.0464 (0.0005)
+baseline, E, estimator 6 fits:
+   30 blocks: not run
+   60 blocks: outcome 0.0444 (0.0003) propensity 0.0220 (0.0002) product in a fold / se 0.0413 (0.0005) across folds / se 0.0470 (0.0005)
+
+-- The two releases of the certainty strata, sample by sample --
+variance estimate with whole PSUs minus with the split release; mean (standard error from population means), against the model
+B minus E at 60 blocks (model: 9.16e-06, of which shortfall 8.99e-06 and fixed difference 1.70e-07):
+   estimator 1: 1000 samples, separate fits 1.00e-05 (1.25e-06) | same fits, labels changed 1.00e-05 (1.25e-06)
+   estimator 2: 1000 samples, separate fits 1.03e-05 (1.30e-06) | same fits, labels changed 1.03e-05 (1.27e-06)
+   estimator 3: 1000 samples, separate fits 1.02e-05 (1.29e-06) | same fits, labels changed 1.02e-05 (1.27e-06)
+   estimator 4: 1000 samples, separate fits 1.00e-05 (1.27e-06) | same fits, labels changed 1.01e-05 (1.25e-06)
+   estimator 5: 1000 samples, separate fits 9.98e-06 (1.27e-06) | same fits, labels changed 1.00e-05 (1.25e-06)
+   estimator 6: 1000 samples, separate fits 1.05e-05 (1.28e-06) | same fits, labels changed 1.05e-05 (1.28e-06)
+B minus E at 30 blocks (model: 1.88e-05, of which shortfall 1.82e-05 and fixed difference 5.91e-07):
+   estimator 1: 1000 samples, separate fits 2.05e-05 (3.45e-06) | same fits, labels changed 2.05e-05 (3.45e-06)
+   estimator 2: 1000 samples, separate fits 2.14e-05 (4.00e-06) | same fits, labels changed 1.87e-05 (3.62e-06)
+   estimator 3: 1000 samples, separate fits 2.15e-05 (3.90e-06) | same fits, labels changed 1.90e-05 (3.59e-06)
+   estimator 4: 1000 samples, separate fits 2.06e-05 (3.73e-06) | same fits, labels changed 1.89e-05 (3.50e-06)
+   estimator 5: 1000 samples, separate fits 2.08e-05 (3.69e-06) | same fits, labels changed 1.91e-05 (3.49e-06)
+E4w minus E4 at 60 blocks (model: 3.33e-05, of which shortfall 3.31e-05 and fixed difference 1.70e-07):
+   estimator 1: 1000 samples, separate fits 3.45e-05 (2.41e-06) | same fits, labels changed 3.45e-05 (2.41e-06)
+   estimator 2: 1000 samples, separate fits 3.52e-05 (2.46e-06) | same fits, labels changed 3.51e-05 (2.43e-06)
+   estimator 3: 1000 samples, separate fits 3.51e-05 (2.46e-06) | same fits, labels changed 3.51e-05 (2.43e-06)
+   estimator 4: 1000 samples, separate fits 3.47e-05 (2.45e-06) | same fits, labels changed 3.47e-05 (2.41e-06)
+   estimator 5: 1000 samples, separate fits 3.46e-05 (2.45e-06) | same fits, labels changed 3.46e-05 (2.41e-06)
+E4w minus E4 at 30 blocks (model: 6.80e-05, of which shortfall 6.74e-05 and fixed difference 5.91e-07):
+   estimator 1: 1000 samples, separate fits 6.87e-05 (6.60e-06) | same fits, labels changed 6.87e-05 (6.60e-06)
+   estimator 2: 1000 samples, separate fits 7.03e-05 (7.06e-06) | same fits, labels changed 6.70e-05 (6.85e-06)
+   estimator 3: 1000 samples, separate fits 7.02e-05 (7.01e-06) | same fits, labels changed 6.72e-05 (6.84e-06)
+   estimator 4: 1000 samples, separate fits 6.93e-05 (6.80e-06) | same fits, labels changed 6.66e-05 (6.73e-06)
+   estimator 5: 1000 samples, separate fits 6.92e-05 (6.79e-06) | same fits, labels changed 6.67e-05 (6.75e-06)
+
+==================== PART III: baseline coverage at 60 blocks ====================
+Estimator 3 (TMLE, rule (S), weighted fits), the interval with the t quantile on 30 degrees of freedom, scenarios A and B of the baseline at 60 blocks.
+A: model centre 0.9530 (0.0033) [0.9460, 0.9591]; s 0.0033, effective replicates 4147, intraclass correlation -0.012
+   design centre 0.9563 (0.0032) [0.9495, 0.9622]
+B: model centre 0.9487 (0.0035) [0.9413, 0.9553]; s 0.0035, effective replicates 3986, intraclass correlation 0.001
+   design centre 0.9650 (0.0029) [0.9586, 0.9704]

@@ -1,0 +1,30 @@
+Segment-swapping sensitivity, data model 2 B, 60 blocks, rule S
+Model centre 0.049994792 | 1600 GLM and 1600 ensemble fits
+Monte Carlo SE in parentheses; Wilson 95% intervals for coverage.
+Variance ratio = mean estimated variance / empirical variance. Bias and estimate changes on the prevalence-difference scale.
+
+ensemble
+rate   n    moved people/weight   bias (MCSE)        variance ratio (MCSE)   coverage (MCSE) [95% interval]
+  0% 400     0.0000 / 0.0000    +0.000979 (0.001101)     0.982 (0.068)       0.9325 (0.0126) [0.9036, 0.9532]
+  5% 400     0.0500 / 0.0499    +0.000935 (0.001103)     0.941 (0.065)       0.9375 (0.0121) [0.9094, 0.9573]
+ 10% 400     0.1000 / 0.0998    +0.000967 (0.001103)     0.914 (0.063)       0.9300 (0.0128) [0.9007, 0.9511]
+ 20% 400     0.2000 / 0.1996    +0.000866 (0.001093)     0.893 (0.062)       0.9325 (0.0126) [0.9036, 0.9532]
+Paired changes from intact: variance components in percent of mean intact estimated variance; coverage change in percentage points.
+rate   mean estimate change (MCSE)   RMS change   regrouped scores % (MCSE)   refitting % (MCSE)    coverage change (MCSE)
+  0%        +0.0000000 (0.0000000)    0.0000000       +0.000 (0.000)           +0.000 (0.000)          +0.00 (0.00)
+  5%        -0.0000437 (0.0000970)    0.0019383       -3.595 (0.462)           -0.207 (0.102)          +0.50 (0.61)
+ 10%        -0.0000113 (0.0001316)    0.0026286       -6.058 (0.614)           -0.548 (0.137)          -0.25 (0.66)
+ 20%        -0.0001127 (0.0001785)    0.0035682       -9.803 (0.857)           -0.592 (0.187)          +0.00 (0.71)
+
+logistic
+rate   n    moved people/weight   bias (MCSE)        variance ratio (MCSE)   coverage (MCSE) [95% interval]
+  0% 400     0.0000 / 0.0000    +0.000982 (0.001102)     0.983 (0.068)       0.9300 (0.0128) [0.9007, 0.9511]
+  5% 400     0.0500 / 0.0499    +0.000959 (0.001103)     0.946 (0.066)       0.9400 (0.0119) [0.9123, 0.9594]
+ 10% 400     0.1000 / 0.0998    +0.000953 (0.001102)     0.919 (0.063)       0.9300 (0.0128) [0.9007, 0.9511]
+ 20% 400     0.2000 / 0.1996    +0.000855 (0.001095)     0.894 (0.062)       0.9375 (0.0121) [0.9094, 0.9573]
+Paired changes from intact: variance components in percent of mean intact estimated variance; coverage change in percentage points.
+rate   mean estimate change (MCSE)   RMS change   regrouped scores % (MCSE)   refitting % (MCSE)    coverage change (MCSE)
+  0%        +0.0000000 (0.0000000)    0.0000000       +0.000 (0.000)           +0.000 (0.000)          +0.00 (0.00)
+  5%        -0.0000227 (0.0000951)    0.0018997       -3.591 (0.462)           -0.160 (0.089)          +1.00 (0.50)
+ 10%        -0.0000287 (0.0001292)    0.0025802       -6.024 (0.614)           -0.470 (0.125)          +0.00 (0.50)
+ 20%        -0.0001269 (0.0001775)    0.0035484       -9.766 (0.858)           -0.537 (0.174)          +0.75 (0.66)

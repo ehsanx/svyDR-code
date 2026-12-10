@@ -1,0 +1,35 @@
+== NHANES 2015-2018, short weekday sleep and obesity: THE ANALYSIS ==
+R version 4.5.1 (2025-06-13 ucrt) | svytmle 0.1.3.9000 | tmle 2.1.1 | SuperLearner 2.0.29 | survey 4.4.8 | gam 1.22.6 | glmnet 4.1.10
+examined persons (the design): 18248 in 30 variance strata and 60 units | population of interest (adults not known to be pregnant): 10614 | analysed (sleep hours and BMI): 10393 (98.3% weighted)
+exposed (under 7 hours) among the analysed: 22.3% weighted | income ratio not reported: 11.6% | values filled in by the fixed rule: 30 in 25 persons
+women whose pregnancy status could not be ascertained, analysed: 77
+
+==================== The primary analysis ====================
+primary: TMLE, rule (S), weighted fits                         n 10393 | TMLE +0.0280 (se 0.0166; t on 30 df [-0.0060, +0.0620]; normal [-0.0046, +0.0606]) | AIPW +0.0280 (se 0.0166)
+  reported with the estimate; these describe the computation and establish no condition:
+    arm a0: fluctuation -0.00401 (truncation level 0.05, within: TRUE) | S_a(0) -1.205e-03 | J_a 0.3009 | bound e|S_a(0)|/J_a 1.088e-02 | solved: TRUE
+    arm a1: fluctuation +0.00175 (truncation level 0.05, within: TRUE) | S_a(0) +2.087e-03 | J_a 1.1941 | bound e|S_a(0)|/J_a 4.752e-03 | solved: TRUE
+    TMLE - AIPW: -0.001 standard errors | difference of the standard errors: +0.001 standard errors
+    disagreement between the folds' fits:   fold     rms_Q1     rms_Q0 rms_inv_g rms_inv_1mg      rms_g      norm 1    1 0.02815977 0.02889597  0.599018  0.04559172 0.02272798 0.6021039 2    2 0.02815977 0.02889597  0.599018  0.04559172 0.02272798 0.6021039
+    fold 1: held-out weighted log-loss, outcome fit 0.6589, propensity fit 0.5082 | propensity truncated: 0 | outcome fit clipped: 0
+    fold 2: held-out weighted log-loss, outcome fit 0.6519, propensity fit 0.5199 | propensity truncated: 0 | outcome fit clipped: 0
+    largest share of the analysed weight total held by one variance unit: 0.0282 | covered configuration: TRUE | warnings: non-integer #successes in a binomial glm!
+
+==================== Sensitivity analyses ====================
+1. nuisance fits without weights                               n 10393 | TMLE +0.0282 (se 0.0164; t on 30 df [-0.0052, +0.0617]; normal [-0.0039, +0.0603]) | AIPW +0.0289 (se 0.0165)
+2. PHQ-9 indicator added, with a category 'not available'      n 10393 | TMLE +0.0258 (se 0.0163; t on 30 df [-0.0076, +0.0591]; normal [-0.0062, +0.0578]) | AIPW +0.0258 (se 0.0163)
+3. adults with at most 9 hours                                 n  9182 | TMLE +0.0261 (se 0.0181; t on 30 df [-0.0108, +0.0630]; normal [-0.0093, +0.0615]) | AIPW +0.0261 (se 0.0181)
+4. reported income ratio only                                  n  9186 | TMLE +0.0330 (se 0.0167; t on 30 df [-0.0011, +0.0670]; normal [+0.0003, +0.0657]) | AIPW +0.0330 (se 0.0166)
+5. women of unknown pregnancy status left out                  n 10316 | TMLE +0.0265 (se 0.0168; t on 30 df [-0.0077, +0.0607]; normal [-0.0064, +0.0594]) | AIPW +0.0265 (se 0.0168)
+6. cycle 9 only, on its own 2-year design (description)        n  5312 | TMLE +0.0248 (se 0.0259; t on 15 df [-0.0304, +0.0800]; normal [-0.0259, +0.0756]) | AIPW +0.0249 (se 0.0259)
+6. cycle 10 only, on its own 2-year design (description)       n  5081 | TMLE +0.0241 (se 0.0218; t on 15 df [-0.0224, +0.0706]; normal [-0.0187, +0.0669]) | AIPW +0.0241 (se 0.0218)
+9. whole variance strata as folds, rule (W), five folds        n 10393 | TMLE +0.0308 (se 0.0168; t on 30 df [-0.0036, +0.0652]; normal [-0.0022, +0.0638]) | AIPW +0.0308 (se 0.0168)
+10. persons with a filled-in covariate value left out          n 10368 | TMLE +0.0268 (se 0.0172; t on 30 df [-0.0083, +0.0618]; normal [-0.0069, +0.0604]) | AIPW +0.0268 (se 0.0172)
+8. twenty further fold draws (seeds 20261124 to 20261143):
+   estimates: min +0.0206, median +0.0280, max +0.0325; standard deviation over the draws 0.0033 (0.20 of the primary standard error)
+
+7. Availability sensitivity
+   (a) averaged over the population of interest: +0.0245 (10614 adults; 0 not in a fold of the primary fit); over the analysed: +0.0244; difference +0.0000
+       consistency: the same average over the analysed from the package's own out-of-fold fits of the primary analysis +0.0247
+       (these are averages of untargeted fits; only their difference is the quantity of sensitivity analysis 7(a))
+   (b) adults with BMI and without sleep hours: 64; log odds ratio of obesity for them, given the covariates, +0.594 (se 0.334)

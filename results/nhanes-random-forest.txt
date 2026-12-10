@@ -1,0 +1,17 @@
+== NHANES 2015-2018, short weekday sleep and obesity: THE ANALYSIS ==
+R version 4.5.1 (2025-06-13 ucrt) | svytmle 0.1.3.9000 | tmle 2.1.1 | SuperLearner 2.0.29 | survey 4.4.8 | gam 1.22.6 | glmnet 4.1.10
+examined persons (the design): 18248 in 30 variance strata and 60 units | population of interest (adults not known to be pregnant): 10614 | analysed (sleep hours and BMI): 10393 (98.3% weighted)
+exposed (under 7 hours) among the analysed: 22.3% weighted | income ratio not reported: 11.6% | values filled in by the fixed rule: 30 in 25 persons
+women whose pregnancy status could not be ascertained, analysed: 77
+
+==================== The primary analysis ====================
+primary: TMLE, rule (S), weighted fits                         n 10393 | TMLE +0.0280 (se 0.0166; t on 30 df [-0.0060, +0.0620]; normal [-0.0046, +0.0606]) | AIPW +0.0280 (se 0.0166)
+Random forest: primary library plus SL.ranger                  n 10393 | TMLE +0.0256 (se 0.0170; t on 30 df [-0.0091, +0.0602]; normal [-0.0077, +0.0588]) | AIPW +0.0256 (se 0.0170)
+Change (expanded minus primary), percentage points: estimate -0.2430, SE +0.0323
+ranger 0.18.0; 500 trees per forest, default probability forest with survey case weights.
+ fold     target   weight
+    1    outcome 0.418793
+    1 propensity 0.161861
+    2    outcome 0.180535
+    2 propensity 0.027503
+All 60 saved unit assignments matched; all four independent ensemble refits reproduced the held-out predictions.
